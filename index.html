@@ -1,0 +1,3868 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="atelier">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HandleVault #2 — 5-in-1 Offer Tier &amp; Package Builder</title>
+  <meta
+    name="description"
+    content="Turn single-price freelance gigs into clear Starter, Growth, and VIP packages with scope boundaries, add-on menus, 33x pricing libraries, and instant exports."
+  />
+  <meta property="og:title" content="HandleVault — 5-in-1 Offer Tier &amp; Package Builder" />
+  <meta
+    property="og:description"
+    content="Build structured 3-tier service packages once and export Client Rate Cards, Notion Markdown Tables, Short DM Pitches, and Add-On Menus."
+  />
+  <style>
+    /* =========================================================================
+       HandleVault #2: 5-in-1 Offer Tier & Package Builder
+       Standalone CSS3 Design System & Global Themes
+       ========================================================================= */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+      --bg-canvas: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border-hairline: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-primary: #0f172a;
+      --accent-contrast: #ffffff;
+      --accent-highlight: #0284c7;
+      --accent-soft: #e0f2fe;
+      --success-text: #15803d;
+      --success-bg: #dcfce7;
+      --warn-text: #b45309;
+      --warn-bg: #fef3c7;
+      --danger-text: #b91c1c;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.16);
+    }
+
+    [data-theme="paper"] {
+      --bg-canvas: #f5f2eb;
+      --bg-surface: #fffdf8;
+      --bg-subtle: #ebe6db;
+      --border-hairline: #ded7c8;
+      --border-strong: #c7beab;
+      --text-primary: #1c1917;
+      --text-secondary: #57534e;
+      --text-muted: #78716c;
+      --accent-primary: #1c1917;
+      --accent-contrast: #fffdf8;
+      --accent-highlight: #0f766e;
+      --accent-soft: #ccfbf1;
+    }
+
+    [data-theme="night"] {
+      --bg-canvas: #0b0f17;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --border-hairline: #1f2937;
+      --border-strong: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-primary: #f8fafc;
+      --accent-contrast: #0f172a;
+      --accent-highlight: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --success-text: #4ade80;
+      --success-bg: rgba(74, 222, 128, 0.14);
+      --warn-text: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.14);
+      --danger-text: #f87171;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    [data-theme="matcha"] {
+      --bg-canvas: #f2f5f0;
+      --bg-surface: #ffffff;
+      --bg-subtle: #e5ece2;
+      --border-hairline: #d2ded0;
+      --border-strong: #b4c7b0;
+      --text-primary: #132217;
+      --text-secondary: #3b5240;
+      --text-muted: #5a7360;
+      --accent-primary: #1b4332;
+      --accent-contrast: #ffffff;
+      --accent-highlight: #2d6a4f;
+      --accent-soft: #d8f3dc;
+    }
+
+    [data-theme="espresso"] {
+      --bg-canvas: #14110f;
+      --bg-surface: #1e1916;
+      --bg-subtle: #2b2420;
+      --border-hairline: #342c27;
+      --border-strong: #4a3f38;
+      --text-primary: #faf6f0;
+      --text-secondary: #d6ccc2;
+      --text-muted: #a69a8e;
+      --accent-primary: #f59e0b;
+      --accent-contrast: #14110f;
+      --accent-highlight: #fbbf24;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --success-text: #4ade80;
+      --success-bg: rgba(74, 222, 128, 0.14);
+      --warn-text: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.14);
+      --danger-text: #f87171;
+    }
+
+    [data-theme="ivory"] {
+      --bg-canvas: #f7f6f2;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eceae4;
+      --border-hairline: #dcd9d0;
+      --border-strong: #c2beb2;
+      --text-primary: #0f1e36;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-primary: #0f294a;
+      --accent-contrast: #ffffff;
+      --accent-highlight: #1d4ed8;
+      --accent-soft: #dbeafe;
+    }
+
+    [data-theme="obsidian"] {
+      --bg-canvas: #090d0b;
+      --bg-surface: #101714;
+      --bg-subtle: #18231e;
+      --border-hairline: #213029;
+      --border-strong: #31473d;
+      --text-primary: #f1f7f4;
+      --text-secondary: #bfd1c7;
+      --text-muted: #849c8f;
+      --accent-primary: #10b981;
+      --accent-contrast: #06281c;
+      --accent-highlight: #34d399;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --success-text: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.15);
+      --warn-text: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.14);
+      --danger-text: #f87171;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      overflow-x: auto;
+    }
+
+    .nav-tab {
+      position: relative;
+      background: transparent;
+      border: none;
+      padding: 8px 2px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-tab.active {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .nav-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -13px;
+      height: 2px;
+      background-color: var(--accent-highlight);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      min-height: 36px;
+    }
+
+    .btn:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent-highlight);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--accent-contrast);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      background-color: var(--accent-primary);
+    }
+
+    .btn-accent {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-highlight);
+      color: var(--accent-highlight);
+    }
+
+    .btn-sm {
+      min-height: 30px;
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+
+    .btn-icon {
+      min-height: 30px;
+      width: 30px;
+      padding: 0;
+      font-size: 14px;
+    }
+
+    .license-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-subtle);
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 36px;
+    }
+
+    .license-pill.unlocked {
+      background-color: var(--success-bg);
+      border-color: transparent;
+      color: var(--success-text);
+    }
+
+    .select-control, .input-control, .textarea-control {
+      width: 100%;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+
+    .textarea-control {
+      resize: vertical;
+      min-height: 68px;
+      line-height: 1.45;
+    }
+
+    .theme-select {
+      width: auto;
+      min-height: 36px;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 10px;
+      background-color: var(--bg-surface);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Hero & Mode Selector */
+    .hero-band {
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0 0 4px;
+    }
+
+    .hero-title {
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin: 0;
+      max-width: 680px;
+    }
+
+    .anchor-strip {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .anchor-item-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .anchor-item-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .anchor-sep {
+      color: var(--border-strong);
+      font-size: 18px;
+    }
+
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .mode-btn {
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .mode-btn.active {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--accent-contrast);
+    }
+
+    .mode-btn.locked {
+      opacity: 0.82;
+      border-style: dashed;
+    }
+
+    /* Quick Currency Switcher & Tier Jump Helper */
+    .currency-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .curr-btn {
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-canvas);
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 33px;
+    }
+
+    .curr-btn.active {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--accent-contrast);
+    }
+
+    .curr-custom-input {
+      width: 68px;
+      min-height: 33px;
+      padding: 5px 8px;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .jump-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 12.5px;
+    }
+
+    .jump-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .jump-label {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .jump-val {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .jump-tip {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background-color: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .jump-tip.warn {
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    /* Per-tier Scope Guardrail Toggles */
+    .guardrail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .guardrail-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-canvas);
+      font-size: 12px;
+    }
+
+    .guardrail-state-btn {
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .guardrail-state-btn.included {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    /* Objection Replies Cards */
+    .objection-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .objection-card {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .objection-quote {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-primary);
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    /* Desk Companions: Mochi & Sesame */
+    .companion-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+    }
+
+    .companion-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .companion-avatars {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .buddy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .buddy-btn.active {
+      border-color: var(--accent-highlight);
+      background-color: var(--accent-soft);
+      color: var(--accent-highlight);
+    }
+
+    .companion-msg {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .companion-msg strong {
+      color: var(--text-primary);
+    }
+
+    .companion-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Cards & Grids */
+    .panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .panel-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 3px 0 0;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .tier-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tier-card.recommended {
+      border-color: var(--accent-highlight);
+    }
+
+    .tier-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .section-divider {
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 14px;
+    }
+
+    .list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .item-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .add-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    /* Add-On Table */
+    .addon-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .addon-row {
+      display: grid;
+      grid-template-columns: 24px 1.6fr 110px 1fr 2fr 34px;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .addon-row:last-child {
+      border-bottom: none;
+    }
+
+    .addon-form {
+      display: grid;
+      grid-template-columns: 1.6fr 110px 1fr 2fr auto;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    /* Live Output Views */
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .seg-btn.active {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .rate-card-sheet {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+
+    .rate-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .rate-tier-box {
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-canvas);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .rate-tier-box.recommended {
+      background-color: var(--bg-subtle);
+      border-color: var(--accent-highlight);
+    }
+
+    .rate-price {
+      font-size: 28px;
+      font-weight: 700;
+      margin: 14px 0 4px;
+    }
+
+    .rate-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 14px;
+    }
+
+    .rate-ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .code-preview {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      color: var(--text-secondary);
+      overflow-x: auto;
+    }
+
+    .notion-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      margin-bottom: 18px;
+    }
+
+    table.preview-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    table.preview-table th, table.preview-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+    }
+
+    table.preview-table th {
+      background-color: var(--bg-subtle);
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 33x Library */
+    .lib-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .lib-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lib-card.locked {
+      background-color: var(--bg-subtle);
+    }
+
+    .lib-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .lib-script {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      margin: 8px 0 0;
+    }
+
+    .lib-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .lib-group-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .lib-group-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-canvas);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lib-group-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .lib-group-btn.active {
+      background-color: var(--accent-primary);
+      color: var(--accent-on-primary);
+      border-color: var(--accent-primary);
+    }
+
+    .lib-sub-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lib-count-badge {
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .custom-edit-box {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background-color: var(--bg-canvas);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+    }
+
+    .custom-edit-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .custom-edit-textarea {
+      width: 100%;
+      min-height: 62px;
+      resize: vertical;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      padding: 7px 9px;
+      font-size: 12.5px;
+      font-family: inherit;
+      line-height: 1.45;
+    }
+
+    .custom-edit-textarea:focus {
+      outline: 2px solid var(--accent-highlight);
+      outline-offset: -1px;
+    }
+
+    .custom-price-row {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    /* Themes Grid */
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .theme-card {
+      text-align: left;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-canvas);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .theme-card.active {
+      border-color: var(--accent-highlight);
+    }
+
+    .swatches {
+      display: flex;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1px solid rgba(128, 128, 128, 0.25);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(15, 23, 42, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tier-offer-box {
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-canvas);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .status-msg {
+      font-size: 12.5px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border-hairline);
+      padding: 20px 24px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 1080px) {
+      .tiers-grid, .rate-card-grid, .objection-grid {
+        grid-template-columns: 1fr;
+      }
+      .studio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .themes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .lib-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .topbar-inner {
+        flex-wrap: wrap;
+        padding: 10px 16px;
+      }
+      .nav-tabs {
+        order: 3;
+        width: 100%;
+        border-top: 1px solid var(--border-hairline);
+        padding-top: 8px;
+      }
+      .nav-tab.active::after {
+        bottom: -1px;
+      }
+      .container {
+        padding: 16px 16px 40px;
+      }
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+      .addon-row, .addon-form {
+        grid-template-columns: 1fr;
+      }
+      .companion-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .themes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .rate-card-sheet {
+        border: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">HandleVault</span>
+        <span class="brand-sub">5-in-1 Offer Tier Builder</span>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Workspace navigation">
+        <button type="button" class="nav-tab active" data-view="builder">Package Builder</button>
+        <button type="button" class="nav-tab" data-view="outputs">Live Outputs</button>
+        <button type="button" class="nav-tab" data-view="library">4&times;33 Libraries</button>
+        <button type="button" class="nav-tab" data-view="themes">Themes &amp; Presets</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <label for="globalThemeSelect" class="sr-only">Global Page Theme</label>
+        <select id="globalThemeSelect" class="select-control theme-select" title="Switch Global Page Theme"></select>
+        <button type="button" id="openUnlockBtn" class="license-pill"></button>
+        <button type="button" id="quickCopyBtn" class="btn btn-primary">Copy Output</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero + 5-in-1 Mode Switcher -->
+    <section class="hero-band no-print" aria-label="Offer mode selection">
+      <div class="hero-top">
+        <div>
+          <p class="hero-kicker" id="heroKicker">HandleVault Studio · Video &amp; Content Editing</p>
+          <h1 class="hero-title">Turn single-price gigs into clear Starter, Growth, and VIP packages.</h1>
+        </div>
+        <div class="anchor-strip" id="anchorStrip" aria-label="Live tier pricing summary"></div>
+      </div>
+
+      <div class="mode-bar" id="modeBar" role="group" aria-label="Starter package presets"></div>
+    </section>
+
+    <!-- Desk Companions: Mochi & Sesame -->
+    <section class="companion-bar no-print" id="companionBar" aria-label="Desk companions Mochi and Sesame">
+      <div class="companion-left">
+        <div class="companion-avatars">
+          <button type="button" class="buddy-btn active" id="buddyMochiBtn" title="Switch to Mochi">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="13" r="8" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+              <path d="M6 8 L8 3 L11 6 M18 8 L16 3 L13 6" fill="#fef3c7" stroke="#92400e" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="9.5" cy="12.5" r="1" fill="#451a03"/>
+              <circle cx="14.5" cy="12.5" r="1" fill="#451a03"/>
+              <path d="M10.5 15 Q12 16.5 13.5 15" fill="none" stroke="#92400e" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+            <span>Mochi</span>
+          </button>
+          <button type="button" class="buddy-btn" id="buddySesameBtn" title="Switch to Sesame">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="13" r="8" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
+              <path d="M6 8 L8 3 L11 6 M18 8 L16 3 L13 6" fill="#334155" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="9.5" cy="12.5" r="1" fill="#f8fafc"/>
+              <circle cx="14.5" cy="12.5" r="1" fill="#f8fafc"/>
+              <path d="M10.5 15 Q12 16.3 13.5 15" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+            <span>Sesame</span>
+          </button>
+        </div>
+        <p class="companion-msg" id="companionMsg"></p>
+      </div>
+      <div class="companion-controls">
+        <button type="button" class="btn btn-sm" id="nextTipBtn">Next Tip</button>
+        <button type="button" class="btn btn-sm" id="hideCompanionsBtn">Dismiss</button>
+      </div>
+    </section>
+
+    <div class="no-print hidden" id="companionRestoreWrap">
+      <button type="button" class="btn btn-sm" id="showCompanionsBtn">Show Mochi &amp; Sesame Desk Companions</button>
+    </div>
+
+    <!-- VIEW 1: PACKAGE BUILDER -->
+    <section id="view-builder" class="view-section">
+      <!-- Studio Identity -->
+      <div class="panel" style="margin-bottom: 20px;">
+        <div class="studio-grid">
+          <div>
+            <label class="field-label" for="studioNameInput">Studio / Creator Name</label>
+            <input class="input-control" id="studioNameInput" type="text" />
+          </div>
+          <div style="grid-column: span 2;">
+            <label class="field-label" for="offerTitleInput">Offer / Rate Card Headline</label>
+            <input class="input-control" id="offerTitleInput" type="text" />
+          </div>
+          <div>
+            <label class="field-label">Quick Currency</label>
+            <div class="currency-switcher" id="currencySwitcher" role="group" aria-label="Quick currency switcher">
+              <button type="button" class="curr-btn" data-curr="$">USD $</button>
+              <button type="button" class="curr-btn" data-curr="₱">PHP ₱</button>
+              <button type="button" class="curr-btn" data-curr="custom">Custom</button>
+              <input class="input-control curr-custom-input hidden" id="customCurrencyInput" type="text" maxlength="5" placeholder="€ / £" aria-label="Custom currency symbol" />
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="contactHandleInput">Booking Handle / Link</label>
+            <input class="input-control" id="contactHandleInput" type="text" />
+          </div>
+        </div>
+        <div style="margin-top: 12px;">
+          <label class="field-label" for="bookingNoteInput">Scope &amp; Booking Terms Note</label>
+          <input class="input-control" id="bookingNoteInput" type="text" />
+        </div>
+      </div>
+
+      <!-- Tier Jump & Price Anchor Helper -->
+      <div class="jump-bar" id="tierJumpBar" aria-label="Tier jump and price anchor helper"></div>
+
+      <!-- 3-Tier Cards -->
+      <div class="tiers-grid" id="tiersGrid"></div>
+
+      <!-- Optional Rush & Add-On Items -->
+      <div class="panel" style="margin-top: 20px;">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Optional Rush &amp; Add-On Menu</h2>
+            <p class="panel-sub">Toggle add-ons to protect your base package scope and increase average order value.</p>
+          </div>
+          <span class="mono" style="font-size: 12px; color: var(--text-muted);" id="addonCountLabel"></span>
+        </div>
+
+        <div class="addon-list" id="addonList"></div>
+
+        <form class="addon-form" id="addonForm">
+          <input class="input-control" id="newAddonTitle" type="text" placeholder="Add-on name (e.g. 24h Rush Delivery)" />
+          <input class="input-control mono" id="newAddonPrice" type="number" min="0" step="10" value="150" placeholder="Price" />
+          <input class="input-control" id="newAddonUnit" type="text" value="flat fee" placeholder="Unit (e.g. per video)" />
+          <input class="input-control" id="newAddonDesc" type="text" placeholder="Client-facing scope note" />
+          <button type="submit" class="btn btn-primary">+ Add Item</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LIVE MULTI-FORMAT OUTPUTS -->
+    <section id="view-outputs" class="view-section hidden">
+      <div class="no-print" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px;">
+        <div class="segmented" role="tablist" aria-label="Output format switcher">
+          <button type="button" class="seg-btn active" data-output="rate-card">Client Rate Card</button>
+          <button type="button" class="seg-btn" data-output="notion">Notion Markdown Table</button>
+          <button type="button" class="seg-btn" data-output="dm">Short DM Pitch</button>
+          <button type="button" class="seg-btn" data-output="addons">Add-On &amp; Scope Menu</button>
+          <button type="button" class="seg-btn" data-output="objections">Objection Replies</button>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+          <div class="segmented hidden" id="dmToneGroup" role="group" aria-label="DM pitch tone">
+            <button type="button" class="seg-btn active" data-tone="friendly">Friendly</button>
+            <button type="button" class="seg-btn" data-tone="direct">Direct</button>
+            <button type="button" class="seg-btn" data-tone="consultative">Consultative</button>
+          </div>
+          <button type="button" class="btn" id="printRateCardBtn">Print / Save PDF</button>
+          <button type="button" class="btn btn-primary" id="copyOutputBtn">Copy Output</button>
+        </div>
+      </div>
+
+      <div id="outputContainer"></div>
+    </section>
+
+    <!-- VIEW 3: 4x33 LIBRARIES -->
+    <section id="view-library" class="view-section hidden">
+      <div class="panel" style="margin-bottom: 18px;">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">4&times;33 Offer, Strategy, Guardrails &amp; Custom Feature Libraries</h2>
+            <p class="panel-sub">132 actionable items across 4 specialized 33x libraries. Filter, customize inline, copy, or insert straight into any tier or add-on menu.</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span class="lib-count-badge" id="libResultCount">132 of 132 items</span>
+            <div style="width: 260px; max-width: 100%;">
+              <label class="sr-only" for="libSearchInput">Search 4x33 libraries</label>
+              <input class="input-control" id="libSearchInput" type="search" placeholder="Search all 132 items..." />
+            </div>
+          </div>
+        </div>
+        <div class="lib-group-bar" id="libGroupBar" role="tablist" aria-label="33x library group switcher"></div>
+        <div class="lib-sub-row">
+          <div class="mode-bar" id="libCategoryBar" role="group" aria-label="Library sub-category filter"></div>
+        </div>
+      </div>
+
+      <div class="lib-grid" id="libGrid"></div>
+    </section>
+
+    <!-- VIEW 4: THEMES & JSON PRESETS -->
+    <section id="view-themes" class="view-section hidden">
+      <div class="panel" style="margin-bottom: 18px;">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Global Page Themes</h2>
+            <p class="panel-sub">Free base themes plus Starter Pro ($4) and Business ($12) studio themes.</p>
+          </div>
+        </div>
+        <div class="themes-grid" id="themesGrid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">JSON Preset Import / Export &amp; Local Auto-Save</h2>
+            <p class="panel-sub">All edits auto-save in your browser. Export a .json snapshot to move between niches or devices.</p>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+          <button type="button" class="btn btn-primary" id="exportJsonBtn">Export JSON Preset</button>
+          <label class="btn" for="importJsonInput">
+            <span>Import JSON Preset</span>
+            <input type="file" id="importJsonInput" accept=".json,application/json" class="sr-only" />
+          </label>
+          <button type="button" class="btn" id="resetModeBtn">Reset Current Mode Defaults</button>
+          <button type="button" class="btn" id="openModalFromPresetsBtn">Manage Ko-fi Unlock</button>
+        </div>
+        <p class="status-msg" id="presetStatusMsg" style="margin-top: 12px;"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer no-print">
+    <div class="footer-inner">
+      <span>HandleVault (handlevaultofficial) · 5-in-1 Offer Tier &amp; Package Builder</span>
+      <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <a href="https://handlevault-official.github.io/offer-tier-package-builder/" target="_blank" rel="noopener noreferrer">Live Studio</a>
+        <a href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Ko-fi Upgrades</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Ko-fi Unlock Modal -->
+  <div class="modal-backdrop" id="unlockModal" role="dialog" aria-modal="true" aria-labelledby="unlockModalTitle" hidden>
+    <div class="modal-card">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
+        <div>
+          <h2 id="unlockModalTitle" style="margin: 0; font-size: 18px; font-weight: 700;">Unlock HandleVault Pro &amp; Business</h2>
+          <p style="margin: 4px 0 0; font-size: 13px; color: var(--text-secondary);">
+            Support HandleVault on Ko-fi to unlock extra themes, presets, and the complete 33x playbooks.
+          </p>
+        </div>
+        <button type="button" class="btn btn-sm" id="closeUnlockModalBtn" aria-label="Close modal">Close</button>
+      </div>
+
+      <div class="tier-offer-box">
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+          <strong style="font-size: 13.5px;">Tier 1 — Starter Pro ($4)</strong>
+          <span class="mono" style="font-size: 12px; color: var(--accent-highlight);">Code: HANDLEVAULT-PRO</span>
+        </div>
+        <p style="margin: 4px 0 0; font-size: 12.5px; color: var(--text-secondary);">
+          Unlocks Matcha Cream &amp; Espresso Gold themes, the Agency White-Label preset, and Pro objection/upsell modules.
+        </p>
+      </div>
+
+      <div class="tier-offer-box">
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+          <strong style="font-size: 13.5px;">Tier 2 — Business ($12)</strong>
+          <span class="mono" style="font-size: 12px; color: var(--accent-highlight);">Code: VAULT33-BIZ</span>
+        </div>
+        <p style="margin: 4px 0 0; font-size: 12.5px; color: var(--text-secondary);">
+          Unlocks everything in Starter Pro plus Executive Ivory &amp; Obsidian Emerald themes, B2B SaaS Advisory preset, and all 33x partnership &amp; commercial playbooks.
+        </p>
+      </div>
+
+      <form id="unlockForm" style="display: flex; flex-direction: column; gap: 10px;">
+        <label class="field-label" for="unlockCodeInput" style="margin-bottom: 0;">Enter Unlock Code</label>
+        <div style="display: flex; gap: 8px;">
+          <input class="input-control mono" id="unlockCodeInput" type="text" placeholder="HANDLEVAULT-PRO or VAULT33-BIZ" />
+          <button type="submit" class="btn btn-primary">Unlock</button>
+        </div>
+        <p class="status-msg" id="unlockFeedback"></p>
+      </form>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--border-hairline); padding-top: 12px;">
+        <a
+          href="https://ko-fi.com/handlevaultofficial"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-accent"
+        >
+          Get Unlock Key on Ko-fi
+        </a>
+        <button type="button" class="btn btn-sm" id="resetLicenseBtn">Lock / Reset License (Test)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_STATE_KEY = 'hv_offer_tier_builder_state_v1';
+      var STORAGE_LICENSE_KEY = 'hv_offer_tier_unlocked';
+      var STORAGE_COMPANION_KEY = 'hv_offer_tier_companions_v1';
+
+      /* ---------------------------------------------------------------------
+         Global Themes Registry (Free, Pro, Business)
+      --------------------------------------------------------------------- */
+      var THEMES = [
+        { id: 'atelier', name: 'Atelier Slate', tier: 'free', desc: 'Clean slate light canvas with high-contrast ink.', swatches: ['#f8fafc', '#ffffff', '#0284c7'] },
+        { id: 'paper', name: 'Warm Paper', tier: 'free', desc: 'Tactile warm stone stock with deep teal accents.', swatches: ['#f5f2eb', '#fffdf8', '#0f766e'] },
+        { id: 'night', name: 'Studio Night', tier: 'free', desc: 'Low-glare dark workspace for late editing sessions.', swatches: ['#0b0f17', '#111827', '#38bdf8'] },
+        { id: 'matcha', name: 'Matcha Cream', tier: 'pro', desc: 'Soft botanical sage palette for creative studios.', swatches: ['#f2f5f0', '#ffffff', '#2d6a4f'] },
+        { id: 'espresso', name: 'Espresso Gold', tier: 'pro', desc: 'Deep roasted dark studio with warm amber highlights.', swatches: ['#14110f', '#1e1916', '#f59e0b'] },
+        { id: 'ivory', name: 'Executive Ivory', tier: 'business', desc: 'Commercial agency ivory & deep navy structure.', swatches: ['#f7f6f2', '#ffffff', '#1d4ed8'] },
+        { id: 'obsidian', name: 'Obsidian Emerald', tier: 'business', desc: 'High-contrast obsidian dark with emerald accents.', swatches: ['#090d0b', '#101714', '#10b981'] }
+      ];
+
+      /* ---------------------------------------------------------------------
+         5-in-1 Free Starter Modes + Pro/Business Extra Presets
+      --------------------------------------------------------------------- */
+      var MODES = [
+        {
+          id: 'video',
+          label: '1. Video & Content Editing',
+          access: 'free',
+          headline: 'Short-Form & YouTube Video Editing Packages',
+          tiers: [
+            {
+              id: 'starter',
+              name: 'Starter',
+              price: 450,
+              cadence: 'monthly',
+              turnaround: '72h per batch',
+              revisions: '1 revision round',
+              recommended: false,
+              audience: 'For creators testing weekly short-form consistency',
+              deliverables: [
+                '4 vertical short-form edits (up to 60s each)',
+                'Tight jump cuts, pacing, and burned-in captions',
+                'Royalty-free music bed & light SFX',
+                '1080x1920 MP4 export ready to post'
+              ],
+              exclusions: 'Raw project files, custom 3D motion, thumbnail design'
+            },
+            {
+              id: 'growth',
+              name: 'Growth',
+              price: 1150,
+              cadence: 'monthly',
+              turnaround: '48h per batch',
+              revisions: '2 revision rounds',
+              recommended: true,
+              audience: 'For active channels scaling retention and reach',
+              deliverables: [
+                '12 vertical short-form edits (up to 90s each)',
+                '2 alternate hook variations on top 4 clips',
+                'Custom brand subtitle kit + b-roll overlays',
+                'Audio sweetening & color grade pass',
+                'Frame.io timestamp review link'
+              ],
+              exclusions: 'Long-form YouTube episodes (>10m), on-site filming'
+            },
+            {
+              id: 'vip',
+              name: 'VIP',
+              price: 2400,
+              cadence: 'monthly',
+              turnaround: '24h priority queue',
+              revisions: '3 revision rounds',
+              recommended: false,
+              audience: 'For founders & media brands wanting full post-production',
+              deliverables: [
+                '20 short-form edits + 2 long-form YouTube edits',
+                'Custom animated lower thirds & retention graphics',
+                '4 A/B thumbnail concepts per month',
+                'Dedicated Slack channel + weekly content sync',
+                'Packaged master project archive'
+              ],
+              exclusions: 'Paid ad media buying, licensed footage over $50/clip'
+            }
+          ],
+          addOns: [
+            { id: 'v1', title: '24h Express Turnaround', price: 120, unit: 'per video', desc: 'Priority next-day delivery slot.', enabled: true },
+            { id: 'v2', title: 'A/B Thumbnail Pack', price: 95, unit: 'per pair', desc: 'Two clickable thumbnail variations.', enabled: true },
+            { id: 'v3', title: 'Master Project Files', price: 250, unit: 'per month', desc: 'Premiere or Resolve packaged timeline.', enabled: true },
+            { id: 'v4', title: 'Podcast-to-Clips Sprint', price: 320, unit: 'per episode', desc: '5 vertical clips cut from 1 long episode.', enabled: false }
+          ]
+        },
+        {
+          id: 'design',
+          label: '2. Design & Brand Identity',
+          access: 'free',
+          headline: 'Brand Identity & Visual Design Packages',
+          tiers: [
+            {
+              id: 'starter',
+              name: 'Starter',
+              price: 650,
+              cadence: 'one-time',
+              turnaround: '5 business days',
+              revisions: '2 revision rounds',
+              recommended: false,
+              audience: 'For early-stage launches needing a clean visual mark',
+              deliverables: [
+                'Primary wordmark + simplified icon mark (1 concept)',
+                '5-color palette with HEX, RGB, and CMYK specs',
+                'Typography pairing guide (display + body)',
+                'PNG, SVG, and vector PDF logo exports'
+              ],
+              exclusions: 'Multi-page guidelines PDF, packaging dielines, web build'
+            },
+            {
+              id: 'growth',
+              name: 'Growth',
+              price: 1650,
+              cadence: 'one-time',
+              turnaround: '10 business days',
+              revisions: '3 revision rounds',
+              recommended: true,
+              audience: 'For growing brands standardizing every customer touchpoint',
+              deliverables: [
+                '2 distinct brand directions at concept review',
+                'Full logo suite (primary, stacked, submark)',
+                '20-page Brand Guidelines PDF + Figma kit',
+                '6 editable social templates & email signature'
+              ],
+              exclusions: 'Brand naming research, paid font license fees'
+            },
+            {
+              id: 'vip',
+              name: 'VIP',
+              price: 3400,
+              cadence: 'one-time',
+              turnaround: '3 weeks',
+              revisions: '4 revision rounds',
+              recommended: false,
+              audience: 'For funded teams preparing a flagship rebrand & deck',
+              deliverables: [
+                'Brand positioning workshop + visual audit',
+                '3 concept directions with real-world mockups',
+                'Custom icon set + brand pattern library',
+                '12-slide investor or sales pitch deck template',
+                '15 launch social assets + 2h team handoff call'
+              ],
+              exclusions: '3D product renders, physical print production fees'
+            }
+          ],
+          addOns: [
+            { id: 'd1', title: '10-Slide Sales Deck', price: 480, unit: 'flat fee', desc: 'Branded slide system in Figma or Pitch.', enabled: true },
+            { id: 'd2', title: 'Extra 10 Social Templates', price: 220, unit: 'flat fee', desc: 'Reusable Canva or Figma carousel kit.', enabled: true },
+            { id: 'd3', title: 'Print Packaging Pre-Press', price: 350, unit: 'per SKU', desc: 'CMYK dieline & bleed-ready files.', enabled: false }
+          ]
+        },
+        {
+          id: 'social',
+          label: '3. Social Media & VA Retainers',
+          access: 'free',
+          headline: 'Social Media Management & VA Retainer Packages',
+          tiers: [
+            {
+              id: 'starter',
+              name: 'Starter',
+              price: 600,
+              cadence: 'monthly',
+              turnaround: 'Weekly batching',
+              revisions: '1 calendar pass/mo',
+              recommended: false,
+              audience: 'For solo founders keeping one primary channel consistent',
+              deliverables: [
+                '12 scheduled posts per month (1 platform)',
+                'Caption copywriting + keyword/hashtag formatting',
+                'Monthly Notion content calendar for approval',
+                'End-of-month reach & engagement snapshot'
+              ],
+              exclusions: 'Daily DM closing, on-camera filming, paid ads'
+            },
+            {
+              id: 'growth',
+              name: 'Growth',
+              price: 1350,
+              cadence: 'monthly',
+              turnaround: '48h scheduling',
+              revisions: '2 calendar passes/mo',
+              recommended: true,
+              audience: 'For service businesses building steady inbound leads',
+              deliverables: [
+                '20 posts/mo across 2 platforms (e.g. IG + LinkedIn)',
+                '8 custom carousel or static graphics designed',
+                'Weekday comment & inbox triage (15 min/day)',
+                'Bi-weekly 20-min analytics & content sync'
+              ],
+              exclusions: 'Weekend coverage, influencer gifting logistics'
+            },
+            {
+              id: 'vip',
+              name: 'VIP',
+              price: 2600,
+              cadence: 'monthly',
+              turnaround: 'Same-day comms',
+              revisions: 'Priority async edits',
+              recommended: false,
+              audience: 'For busy executives wanting full channel & ops ownership',
+              deliverables: [
+                'Daily posting (28–30 assets/mo) across 3 platforms',
+                'Full inbox, DM routing & calendar booking support',
+                '2 newsletter issues repurposed per month',
+                'Weekly Monday competitor & trend briefing'
+              ],
+              exclusions: 'Paid ad account management, customer refund disputes'
+            }
+          ],
+          addOns: [
+            { id: 's1', title: 'Extra Cross-Post Platform', price: 250, unit: 'per month', desc: 'Reformat & schedule for X, Threads, or Pinterest.', enabled: true },
+            { id: 's2', title: 'Profile & Link-in-Bio Audit', price: 190, unit: 'one-time', desc: 'Bio rewrite, CTA flow, and pinned post refresh.', enabled: true },
+            { id: 's3', title: 'Weekly Newsletter Drafting', price: 380, unit: 'per month', desc: '4 formatted email issues from top posts.', enabled: false }
+          ]
+        },
+        {
+          id: 'web',
+          label: '4. Web / Funnel Builds',
+          access: 'free',
+          headline: 'Website & Conversion Funnel Build Packages',
+          tiers: [
+            {
+              id: 'starter',
+              name: 'Starter',
+              price: 950,
+              cadence: 'one-time',
+              turnaround: '5 business days',
+              revisions: '2 build rounds',
+              recommended: false,
+              audience: 'For creators & consultants needing a high-converting 1-pager',
+              deliverables: [
+                'Responsive single-page landing site (desktop + mobile)',
+                'Hero, offer tiers, FAQ, and lead capture form',
+                'On-page SEO tags + OpenGraph social share card',
+                'Custom domain connection + launch walkthrough'
+              ],
+              exclusions: 'Custom user accounts/database, full copywriting'
+            },
+            {
+              id: 'growth',
+              name: 'Growth',
+              price: 2200,
+              cadence: 'one-time',
+              turnaround: '10 business days',
+              revisions: '3 build rounds',
+              recommended: true,
+              audience: 'For service brands scaling inbound calls and bookings',
+              deliverables: [
+                'Up to 5 custom pages (Home, Services, Work, About, Book)',
+                'Calendly / CRM / email opt-in automation wiring',
+                'Conversion wireframe + headline polish pass',
+                'Speed optimization + analytics tracking setup',
+                '14 days post-launch bug support'
+              ],
+              exclusions: 'E-commerce catalogs (>10 SKUs), paid hosting/plugins'
+            },
+            {
+              id: 'vip',
+              name: 'VIP',
+              price: 4500,
+              cadence: 'one-time',
+              turnaround: '3 weeks',
+              revisions: '4 build rounds',
+              recommended: false,
+              audience: 'For teams launching a flagship digital storefront or funnel',
+              deliverables: [
+                'Up to 10 pages + CMS collection (Blog or Case Studies)',
+                'Full Figma UI system approved before build',
+                'Multi-step checkout or segmented lead quiz funnel',
+                'Automated welcome email + CRM lead tagging',
+                '30 days priority support + Loom training library'
+              ],
+              exclusions: 'Custom legacy ERP integrations, ongoing blog writing'
+            }
+          ],
+          addOns: [
+            { id: 'w1', title: 'Conversion Copywriting Sprint', price: 450, unit: 'per 5 pages', desc: 'Full headlines, value props, and CTA copy.', enabled: true },
+            { id: 'w2', title: 'Monthly Care & Updates', price: 180, unit: 'per month', desc: 'Backups, uptime checks, and 2h/mo tweaks.', enabled: true },
+            { id: 'w3', title: 'Speed & Core Vitals Audit', price: 290, unit: 'flat fee', desc: 'Asset compression and script deferral.', enabled: false }
+          ]
+        },
+        {
+          id: 'custom',
+          label: '5. Custom Service Packages',
+          access: 'free',
+          headline: 'Custom Advisory & Service Packages',
+          tiers: [
+            {
+              id: 'starter',
+              name: 'Starter',
+              price: 500,
+              cadence: 'one-time',
+              turnaround: '3 business days',
+              revisions: '1 follow-up Q&A',
+              recommended: false,
+              audience: 'For clients wanting a focused audit or diagnostic sprint',
+              deliverables: [
+                '60-minute discovery & workflow diagnostic call',
+                'Written priority scorecard with top 5 fixes',
+                '30-day implementation checklist in Notion or PDF'
+              ],
+              exclusions: 'Hands-on implementation, ongoing Slack access'
+            },
+            {
+              id: 'growth',
+              name: 'Growth',
+              price: 1500,
+              cadence: 'per-sprint',
+              turnaround: '2-week sprint',
+              revisions: '2 refinement passes',
+              recommended: true,
+              audience: 'For clients ready to build with guided hands-on delivery',
+              deliverables: [
+                'Done-with-you buildout for 1 core bottleneck',
+                'Two 45-minute working sessions',
+                'Custom SOP handbook + Loom video walkthroughs',
+                '14 days async support during rollout'
+              ],
+              exclusions: 'Third-party software subscriptions, out-of-scope workflows'
+            },
+            {
+              id: 'vip',
+              name: 'VIP',
+              price: 3200,
+              cadence: 'monthly',
+              turnaround: 'Next-business-day SLA',
+              revisions: 'Continuous iteration',
+              recommended: false,
+              audience: 'For partners wanting fractional execution & priority access',
+              deliverables: [
+                'Done-for-you execution across core deliverables',
+                'Weekly 45-minute leadership review call',
+                'Direct Slack / voice-note channel access',
+                'Monthly KPI summary & next-month roadmap'
+              ],
+              exclusions: '24/7 weekend emergency coverage, ad spend pass-through'
+            }
+          ],
+          addOns: [
+            { id: 'c1', title: 'Half-Day Strategy Intensive', price: 650, unit: '4-hour block', desc: 'Live deep-dive session to map next 90 days.', enabled: true },
+            { id: 'c2', title: 'Team Training & SOP Kit', price: 300, unit: 'flat fee', desc: 'Step-by-step playbook for internal staff.', enabled: true }
+          ]
+        },
+        {
+          id: 'agency-pro',
+          label: 'Pro: White-Label Agency Overflow',
+          access: 'pro',
+          headline: 'White-Label Agency Partner Packages',
+          tiers: [
+            {
+              id: 'starter',
+              name: 'Pilot Pod',
+              price: 900,
+              cadence: 'per-sprint',
+              turnaround: '48h SLA',
+              revisions: '2 internal passes',
+              recommended: false,
+              audience: 'For agencies testing overflow capacity on 1 client account',
+              deliverables: [
+                '10 deliverables/sprint under strict NDA',
+                'Unbranded staging links for client review',
+                'Clean editable handoff folders'
+              ],
+              exclusions: 'Direct end-client calls, weekend turnaround'
+            },
+            {
+              id: 'growth',
+              name: 'Partner Retainer',
+              price: 2200,
+              cadence: 'monthly',
+              turnaround: '24–48h SLA',
+              revisions: '2 passes per asset',
+              recommended: true,
+              audience: 'For boutique agencies needing reliable weekly production',
+              deliverables: [
+                '25 monthly deliverables across up to 3 client brands',
+                'Dedicated Slack channel with account lead',
+                'Consistent QA checklist before every handoff',
+                'Wholesale partner margin pricing'
+              ],
+              exclusions: 'Client-facing account management calls'
+            },
+            {
+              id: 'vip',
+              name: 'Embedded Studio',
+              price: 4400,
+              cadence: 'monthly',
+              turnaround: 'Same-day queue',
+              revisions: 'Priority iteration',
+              recommended: false,
+              audience: 'For multi-client agencies replacing full-time overhead',
+              deliverables: [
+                'Up to 50 deliverables/mo across 6 client brands',
+                'White-label Loom walkthroughs for your PMs',
+                'Weekly capacity planning & rush priority included'
+              ],
+              exclusions: 'Paid media buying, physical shoots'
+            }
+          ],
+          addOns: [
+            { id: 'ap1', title: 'White-Label PM Attendance', price: 300, unit: 'per month', desc: 'Join up to 2 client calls as your specialist.', enabled: true },
+            { id: 'ap2', title: 'Extra Client Brand Slot', price: 350, unit: 'per brand/mo', desc: 'Add an additional sub-brand folder & style kit.', enabled: true }
+          ]
+        },
+        {
+          id: 'b2b-biz',
+          label: 'Business: Commercial B2B Advisory',
+          access: 'business',
+          headline: 'Commercial B2B Retainer & Enablement Tiers',
+          tiers: [
+            {
+              id: 'starter',
+              name: 'Diagnostic Audit',
+              price: 1800,
+              cadence: 'one-time',
+              turnaround: '5 business days',
+              revisions: '1 executive review',
+              recommended: false,
+              audience: 'For B2B teams validating bottlenecks before a full rollout',
+              deliverables: [
+                'Stakeholder interviews + full asset/funnel teardown',
+                'Executive slide readout with ROI impact estimates',
+                '90-day prioritized implementation roadmap'
+              ],
+              exclusions: 'Hands-on implementation, team workshops'
+            },
+            {
+              id: 'growth',
+              name: 'Rollout Partner',
+              price: 4200,
+              cadence: 'monthly',
+              turnaround: '48h SLA',
+              revisions: '2 stakeholder rounds',
+              recommended: true,
+              audience: 'For scaling B2B teams executing quarterly growth initiatives',
+              deliverables: [
+                'Full execution of primary quarterly roadmap',
+                'Bi-weekly executive KPI & pipeline sync',
+                'Cross-team documentation & enablement Looms',
+                'Vendor/tool procurement recommendations'
+              ],
+              exclusions: 'Third-party SaaS licensing, legal review'
+            },
+            {
+              id: 'vip',
+              name: 'Commercial License',
+              price: 7500,
+              cadence: 'monthly',
+              turnaround: 'Same-day executive SLA',
+              revisions: 'Continuous SLA',
+              recommended: false,
+              audience: 'For multi-department orgs needing multi-brand commercial rights',
+              deliverables: [
+                'Multi-region & multi-product commercial usage rights',
+                'Weekly leadership standup + dedicated Slack connect',
+                'Quarterly in-depth team training workshop',
+                'Custom enterprise SLA & procurement paperwork'
+              ],
+              exclusions: '24/7 on-call pager support'
+            }
+          ],
+          addOns: [
+            { id: 'bb1', title: 'Board / Exec Presentation', price: 850, unit: 'per session', desc: 'Tailored quarterly readout for leadership.', enabled: true },
+            { id: 'bb2', title: 'Team Onboarding Workshop', price: 1200, unit: 'half-day', desc: 'Live 3-hour training for up to 15 staff.', enabled: true }
+          ]
+        }
+      ];
+
+      /* ---------------------------------------------------------------------
+         4x33 Complete Libraries (132 Actionable Items Total)
+      --------------------------------------------------------------------- */
+      var LIBRARY_GROUPS = [
+        { id: 'all', label: 'All Libraries', count: 132 },
+        { id: 'core', label: 'Core Offer & Pricing', count: 33 },
+        { id: 'strategy', label: 'Strategy & Conversion', count: 33 },
+        { id: 'extras', label: 'Extras & Guardrails', count: 33 },
+        { id: 'custom', label: 'Custom Features', count: 33 }
+      ];
+
+      // 1) 33x Core Offer & Pricing Features Library (33 distinct items)
+      var CORE_OFFER_LIBRARY_33 = [
+        // Tiered Deliverables (6)
+        { id: 'core-01', group: 'core', subcat: 'deliverables', title: 'Starter Anchor Deliverable Bundle', script: 'Core flagship deliverable formatted for immediate publishing, sized cleanly for {starterName} ({starterPrice}).' },
+        { id: 'core-02', group: 'core', subcat: 'deliverables', title: 'Growth Multi-Asset Campaign Pack', script: 'Full primary deliverable suite plus 3 secondary cutdowns or social variants built for {growthName}.' },
+        { id: 'core-03', group: 'core', subcat: 'deliverables', title: 'VIP End-to-End Done-For-You Suite', script: 'Complete strategy, production, QA testing, and multi-channel launch assets inside {vipName}.' },
+        { id: 'core-04', group: 'core', subcat: 'deliverables', title: 'Channel-Sized Export Matrix', script: 'Every approved asset exported in 16:9 widescreen, 9:16 vertical, and 1:1 feed-ready dimensions.' },
+        { id: 'core-05', group: 'core', subcat: 'deliverables', title: 'Reusable Brand Template Pack', script: 'Locked editable template kit so your internal team can spin up matching future posts in minutes.' },
+        { id: 'core-06', group: 'core', subcat: 'deliverables', title: 'Analytics & Performance Snapshot', script: 'End-of-cycle metric recap highlighting top-performing hooks, clicks, and next-month actions.' },
+
+        // Turnaround Windows (5)
+        { id: 'core-07', group: 'core', subcat: 'turnaround', title: 'Standard 5-Business-Day Window', applyTurnaround: '5 business days', script: 'Predictable 5-business-day delivery window from receipt of approved brief and raw assets.' },
+        { id: 'core-08', group: 'core', subcat: 'turnaround', title: 'Priority 48-Hour First Draft', applyTurnaround: '48-hour first draft', script: 'Priority 48-hour first-draft turnaround on every scheduled milestone for faster campaign velocity.' },
+        { id: 'core-09', group: 'core', subcat: 'turnaround', title: 'Same-Week Sprint Cadence', applyTurnaround: '3-4 business days', script: 'Focused 3-to-4 business day sprint cadence keeping launches moving without multi-week drag.' },
+        { id: 'core-10', group: 'core', subcat: 'turnaround', title: '72-Hour Retainer Queue SLA', applyTurnaround: '72h SLA per request', script: 'Guaranteed 72-hour active queue SLA for ongoing monthly requests submitted in your shared board.' },
+        { id: 'core-11', group: 'core', subcat: 'turnaround', title: 'Next-Day VIP Express Lane', applyTurnaround: '24-48h VIP express', script: 'Dedicated VIP express lane guaranteeing 24-to-48 hour turnaround on priority deliverables.' },
+
+        // Revision Caps (5)
+        { id: 'core-12', group: 'core', subcat: 'revisions', title: 'Single Consolidated Polish Round', applyRevisions: '1 consolidated round', script: 'Includes 1 consolidated revision round covering copy tweaks, pacing, and layout alignment.' },
+        { id: 'core-13', group: 'core', subcat: 'revisions', title: 'Two Structured Feedback Rounds', applyRevisions: '2 revision rounds', script: 'Includes 2 structured revision rounds logged in one timestamped review link before final export.' },
+        { id: 'core-14', group: 'core', subcat: 'revisions', title: 'Three-Stage Milestone Sign-Off', applyRevisions: '3 milestone sign-offs', script: 'Includes 3 milestone approvals (Direction, Draft, Final Polish) so nothing drifts off-brief.' },
+        { id: 'core-15', group: 'core', subcat: 'revisions', title: 'Bounded Unlimited Minor Tweaks', applyRevisions: 'Unlimited minor tweaks (14d)', script: 'Unlimited minor text, color, or timing tweaks within a 14-day active review window (excludes full restarts).' },
+        { id: 'core-16', group: 'core', subcat: 'revisions', title: '48-Hour Feedback SLA Rule', applyRevisions: '2 rounds (48h feedback SLA)', script: 'Includes 2 revision rounds when client notes arrive within 48 hours of draft handoff.' },
+
+        // Scope Inclusions (5)
+        { id: 'core-17', group: 'core', subcat: 'inclusions', title: 'Fixed-Scope Flat-Rate Certainty', script: 'Fixed-scope deliverables and pre-agreed revision caps so you never receive surprise hourly bills.' },
+        { id: 'core-18', group: 'core', subcat: 'inclusions', title: 'Direct Senior Creator Execution', script: 'Direct senior execution at {studioName} from intake to final export—zero junior handoffs.' },
+        { id: 'core-19', group: 'core', subcat: 'inclusions', title: 'Async Timestamped Review Portal', script: 'Centralized async review link letting stakeholders drop pin-point notes in under 3 minutes.' },
+        { id: 'core-20', group: 'core', subcat: 'inclusions', title: 'Organized Naming & Folder Tree', script: 'Cleanly labeled folders organized by platform, ratio, and launch date for instant team access.' },
+        { id: 'core-21', group: 'core', subcat: 'inclusions', title: 'Pre-Publish Technical QA Check', script: 'Full pre-delivery QA covering mobile readability, link checks, audio levels, and export specs.' },
+
+        // Onboarding Steps (4)
+        { id: 'core-22', group: 'core', subcat: 'onboarding', title: '10-Minute Frictionless Intake Form', script: 'Streamlined 10-minute onboarding form—paste your goals, brand links, and raw files in one step.' },
+        { id: 'core-23', group: 'core', subcat: 'onboarding', title: '20-Minute Kickoff Alignment Call', script: 'Focused 20-minute kickoff call to lock audience angle, visual direction, and launch dates.' },
+        { id: 'core-24', group: 'core', subcat: 'onboarding', title: 'Shared Notion / Drive Workspace', script: 'Private client tracker showing live task status, draft links, and exact handoff dates.' },
+        { id: 'core-25', group: 'core', subcat: 'onboarding', title: 'Voice & Style Calibration Check', script: 'Quick 3-sample style check before full production so tone and pacing match your brand immediately.' },
+
+        // Bonus Assets (4)
+        { id: 'core-26', group: 'core', subcat: 'bonuses', title: 'Bonus Hook & Headline Swipe Sheet', script: 'Includes 5 alternate hook or headline variations tailored to your flagship offer.' },
+        { id: 'core-27', group: 'core', subcat: 'bonuses', title: 'Loom Walkthrough Handoff Video', script: 'Includes a 5-minute custom Loom walkthrough explaining usage, edits, and launch best practices.' },
+        { id: 'core-28', group: 'core', subcat: 'bonuses', title: '14-Day Post-Launch Polish Buffer', script: 'Includes a complimentary 14-day post-launch polish window for small real-world tweaks.' },
+        { id: 'core-29', group: 'core', subcat: 'bonuses', title: 'Launch Day Caption & Alt-Text Pack', script: 'Ready-to-paste launch captions and accessibility alt-text paired with every final asset.' },
+
+        // Client-Ready Summary Lines (4)
+        { id: 'core-30', group: 'core', subcat: 'summaries', title: 'Starter Low-Risk Pilot Summary', script: '{starterName} ({starterPrice}) — Built for quick proof-of-concept launches without long-term lock-in.' },
+        { id: 'core-31', group: 'core', subcat: 'summaries', title: 'Growth Best-Value Anchor Summary', script: '{growthName} ({growthPrice}) — Our most popular tier balancing volume, {growthRevisions}, and ROI.' },
+        { id: 'core-32', group: 'core', subcat: 'summaries', title: 'VIP Hands-Off Partner Summary', script: '{vipName} ({vipPrice}) — Priority execution, strategic polish, and concierge access for scaling teams.' },
+        { id: 'core-33', group: 'core', subcat: 'summaries', title: 'Transparent Rate Card Closing Line', script: 'All {studioName} packages include fixed timelines, upfront pricing, and clear add-on options for extras.' }
+      ];
+
+      // 2) 33x Advanced Strategy & Conversion Plays (33 distinct items)
+      var STRATEGY_PLAYS_33 = [
+        // Price Anchoring (6)
+        { id: 'strat-01', group: 'strategy', subcat: 'anchoring', title: 'High-First VIP Anchor Framing', script: 'Present {vipName} ({vipPrice}) first in proposals so {growthName} ({growthPrice}) immediately feels high-value and balanced.' },
+        { id: 'strat-02', group: 'strategy', subcat: 'anchoring', title: 'In-House Hire Cost Comparison', script: 'Compared to hiring and managing a part-time specialist, {growthName} at {growthPrice} delivers senior output with zero payroll overhead.' },
+        { id: 'strat-03', group: 'strategy', subcat: 'anchoring', title: 'Per-Deliverable Unit Math Breakdown', script: 'Divide {growthPrice} across total deliverables included—clients quickly see the per-asset rate beats piecemeal quotes.' },
+        { id: 'strat-04', group: 'strategy', subcat: 'anchoring', title: 'Rework & Delay Cost Contrast', script: 'Cheap quotes cost more once missed deadlines and extra rounds stack up. {growthName} locks timeline and {growthRevisions} upfront.' },
+        { id: 'strat-05', group: 'strategy', subcat: 'anchoring', title: 'Founder Hour Opportunity Anchor', script: 'Save 10+ hours of DIY back-and-forth each cycle—{growthPrice} buys back your focus for sales and product.' },
+        { id: 'strat-06', group: 'strategy', subcat: 'anchoring', title: 'Starter-to-Growth Step-Up Ladder', script: 'Keep {growthPrice} roughly 1.8x to 2.4x {starterPrice} while doubling strategic impact so upgrading feels obvious.' },
+
+        // Middle-Tier Positioning (6)
+        { id: 'strat-07', group: 'strategy', subcat: 'middle-tier', title: 'Recommended Badge Spotlight', script: 'Most teams choose {growthName} ({growthPrice}) because it covers full campaign momentum without enterprise overhead.' },
+        { id: 'strat-08', group: 'strategy', subcat: 'middle-tier', title: 'The Goldilocks Decoy Contrast', script: '{starterName} handles essentials; {vipName} adds concierge extras; {growthName} hits the sweet spot for consistent weekly ROI.' },
+        { id: 'strat-09', group: 'strategy', subcat: 'middle-tier', title: 'One-Feature Upgrade Magnet', script: 'Put the single highest-demand optimization bonus inside {growthName} so buyers upgrade from {starterName} naturally.' },
+        { id: 'strat-10', group: 'strategy', subcat: 'middle-tier', title: 'Revision-Comfort Tier Differentiation', script: 'Give {starterName} 1 tight round and {growthName} {growthRevisions} so multi-stakeholder teams naturally select Growth.' },
+        { id: 'strat-11', group: 'strategy', subcat: 'middle-tier', title: 'Speed-vs-Volume Tier Split', script: 'Position {growthName} ({growthPrice}) as your highest output-per-dollar option when clients want steady growth.' },
+        { id: 'strat-12', group: 'strategy', subcat: 'middle-tier', title: 'Outcome Naming Over Task Naming', script: 'Name tiers by business stage ({starterName}, {growthName}, {vipName}) rather than "Basic / Standard / Premium" to lift perceived value.' },
+
+        // Urgency & Scarcity Framing (5)
+        { id: 'strat-13', group: 'strategy', subcat: 'urgency', title: 'Monthly Production Slot Cap', script: '{studioName} caps active {growthName} and {vipName} slots at 4 clients per cycle to protect 48-hour response times.' },
+        { id: 'strat-14', group: 'strategy', subcat: 'urgency', title: 'Quote Validity Window (7 Days)', script: 'Proposal rates ({starterPrice} / {growthPrice} / {vipPrice}) and current calendar slot remain held for 7 days.' },
+        { id: 'strat-15', group: 'strategy', subcat: 'urgency', title: 'Friday Cutoff for Monday Kickoff', script: 'Approve your tier and complete the 10-minute intake by Friday 3 PM to claim Monday morning production start.' },
+        { id: 'strat-16', group: 'strategy', subcat: 'urgency', title: 'Pre-Launch Seasonal Window', script: 'Booking {growthName} this week locks delivery ahead of next month campaign rush without paying rush surcharges.' },
+        { id: 'strat-17', group: 'strategy', subcat: 'urgency', title: 'Rate-Lock Grandfathered Clause', script: 'Clients who start on {growthName} ({growthPrice}) lock their current package rate for 6 consecutive cycles.' },
+
+        // Guarantees & Risk Reversal (5)
+        { id: 'strat-18', group: 'strategy', subcat: 'guarantees', title: 'First-Milestone Alignment Guarantee', script: 'If the initial direction sample misses your brief, we realign before full production at zero extra revision charge.' },
+        { id: 'strat-19', group: 'strategy', subcat: 'guarantees', title: 'On-Time Delivery Credit Promise', script: 'Every milestone hits its agreed deadline—if {studioName} misses a committed date, your next add-on is complimentary.' },
+        { id: 'strat-20', group: 'strategy', subcat: 'guarantees', title: 'Zero-Surprises Scope Pledge', script: 'Flat-rate guarantee: you pay {growthPrice} with zero hidden fees unless you explicitly approve a paid add-on.' },
+        { id: 'strat-21', group: 'strategy', subcat: 'guarantees', title: '30-Day Rollover Safety Net', script: 'Unused sprint deliverables in slow weeks roll forward up to 14 days when booked on {vipName} ({vipPrice}).' },
+        { id: 'strat-22', group: 'strategy', subcat: 'guarantees', title: 'Low-Friction Pilot Off-Ramp', script: 'Test the full workflow via {starterName} ({starterPrice}) first—upgrade to {growthName} only after seeing real results.' },
+
+        // Objection Handlers (6)
+        { id: 'strat-23', group: 'strategy', subcat: 'objections', title: 'Objection: "Your rate is over our budget"', script: 'Totally fair! {growthPrice} reflects senior execution and {growthRevisions}. If budget is tight right now, {starterName} ({starterPrice}) trims volume without cutting quality.' },
+        { id: 'strat-24', group: 'strategy', subcat: 'objections', title: 'Objection: "Can we start with a small test?"', script: 'Yes—{starterName} ({starterPrice}) was designed specifically as a clean pilot sprint before stepping up to {growthName}.' },
+        { id: 'strat-25', group: 'strategy', subcat: 'objections', title: 'Objection: "Do you offer a discount?"', script: 'I keep rates fair and standardized across clients. Instead of discounting, upfront multi-cycle bookings unlock a complimentary Add-On.' },
+        { id: 'strat-26', group: 'strategy', subcat: 'objections', title: 'Objection: "Why not pay by the hour?"', script: 'Hourly billing punishes fast work and creates unpredictable invoices. With {growthName} ({growthPrice}), you know total cost and deliverables before kickoff.' },
+        { id: 'strat-27', group: 'strategy', subcat: 'objections', title: 'Objection: "We need to ask our co-founder"', script: 'Happy to make that easy—here is a 3-line summary comparing {starterName}, {growthName}, and {vipName} you can forward in Slack right now.' },
+        { id: 'strat-28', group: 'strategy', subcat: 'objections', title: 'Objection: "Can you throw in one extra deliverable?"', script: 'I keep base tiers lean so you never subsidize things you do not need. I can slot that extra item right in from the Add-On Menu.' },
+
+        // Upsell & Retainer Transitions (5)
+        { id: 'strat-29', group: 'strategy', subcat: 'retainers', title: 'Day-21 Pilot-to-Retainer Bridge', price: 250, unit: 'monthly credit', script: 'Now that your {starterName} assets are live, rolling into {growthName} ({growthPrice}) secures recurring output and priority queue status.' },
+        { id: 'strat-30', group: 'strategy', subcat: 'retainers', title: 'Quarterly Pre-Pay Bonus Upgrade', price: 300, unit: 'quarterly bonus', script: 'Pre-pay 3 months of {growthName} upfront and receive a complimentary Priority Rush or A/B Variation pack each cycle.' },
+        { id: 'strat-31', group: 'strategy', subcat: 'retainers', title: 'Post-Delivery Expansion Audit', price: 195, unit: 'flat fee', script: 'Wrap every completed sprint with a 15-minute Loom audit identifying the top 3 follow-on assets to book next month.' },
+        { id: 'strat-32', group: 'strategy', subcat: 'retainers', title: 'VIP Referral Credit Loop', price: 150, unit: 'credit', script: 'Refer a peer who books {growthName} or {vipName} and {studioName} applies a complimentary Add-On credit toward your next invoice.' },
+        { id: 'strat-33', group: 'strategy', subcat: 'retainers', title: 'Seasonal Surge Overflow Pass', price: 350, unit: 'per burst', script: 'Keep {growthName} as your steady baseline and activate a burst add-on only during product launches or Q4 promos.' }
+      ];
+
+      // 3) 33x Extras, Scope Guardrails & Desk Notes (33 distinct items)
+      var EXTRAS_GUARDRAILS_33 = [
+        // Out-of-Scope Boundaries (6)
+        { id: 'extra-01', group: 'extras', subcat: 'boundaries', title: 'No Weekend / After-Hours Turnaround', script: 'Weekend, holiday, or after-hours emergency edits unless booked with a Priority Rush Pass' },
+        { id: 'extra-02', group: 'extras', subcat: 'boundaries', title: 'Consolidated Feedback Requirement', script: 'Fragmented feedback sent piecemeal across separate emails or chats (counts as additional rounds)' },
+        { id: 'extra-03', group: 'extras', subcat: 'boundaries', title: 'Post-Approval Direction Restarts', script: 'Full creative direction pivots or concept restarts after initial outline/style approval' },
+        { id: 'extra-04', group: 'extras', subcat: 'boundaries', title: 'Third-Party Paid Licenses Excluded', script: 'Paid stock footage, commercial font licenses, plugins, or third-party SaaS subscriptions' },
+        { id: 'extra-05', group: 'extras', subcat: 'boundaries', title: 'Unlisted Platform Formats Excluded', script: 'Additional aspect ratios or custom platform adaptations not listed in the active tier deliverables' },
+        { id: 'extra-06', group: 'extras', subcat: 'boundaries', title: '7-Day Pause / Cancellation Notice', script: 'Mid-cycle retainer pauses or cancellations without 7-day prior written notice' },
+
+        // Rush Fee Rules (5)
+        { id: 'extra-07', group: 'extras', subcat: 'rush-fees', title: '24-Hour Express Rush Pass', price: 180, unit: 'per deliverable', script: 'Priority 24-hour weekday turnaround with schedule bump for urgent campaign deadlines.' },
+        { id: 'extra-08', group: 'extras', subcat: 'rush-fees', title: '48-Hour Priority Queue Jump', price: 120, unit: 'per milestone', script: 'Move your draft to the front of the active production queue for guaranteed 48-hour delivery.' },
+        { id: 'extra-09', group: 'extras', subcat: 'rush-fees', title: 'Weekend Launch Support Fee', price: 250, unit: 'per weekend', script: 'Dedicated Saturday/Sunday availability window for live launches, summits, or event drops.' },
+        { id: 'extra-10', group: 'extras', subcat: 'rush-fees', title: 'Same-Day Emergency Hotfix', price: 95, unit: 'per update', script: 'Rapid same-day swap for updated pricing, broken links, or urgent last-minute copy fixes.' },
+        { id: 'extra-11', group: 'extras', subcat: 'rush-fees', title: 'Sprint Compression Surcharge (+35%)', price: 275, unit: 'per sprint', script: 'Compress a standard 7-day multi-asset sprint into 72 hours with dedicated daily check-ins.' },
+
+        // Extra Revision Add-Ons (5)
+        { id: 'extra-12', group: 'extras', subcat: 'extra-revisions', title: 'Extra Consolidated Revision Round', price: 110, unit: 'per round', script: 'One additional full stakeholder feedback round beyond the package revision cap.' },
+        { id: 'extra-13', group: 'extras', subcat: 'extra-revisions', title: 'Alternate Hook / Concept Redo', price: 145, unit: 'per asset', script: 'Fresh creative angle or opening hook exploration after initial direction was approved.' },
+        { id: 'extra-14', group: 'extras', subcat: 'extra-revisions', title: 'Post-Launch Copy Refresh Pass', price: 85, unit: 'per batch', script: 'Update CTAs, seasonal promo dates, or offer headlines across previously delivered assets.' },
+        { id: 'extra-15', group: 'extras', subcat: 'extra-revisions', title: 'Executive Stakeholder Sync Review', price: 130, unit: '30-min session', script: 'Live 30-minute screen-share polish session to finalize edits in real time with decision-makers.' },
+        { id: 'extra-16', group: 'extras', subcat: 'extra-revisions', title: 'Extended 30-Day Archive Re-Open', price: 90, unit: 'flat fee', script: 'Re-open archived project files more than 30 days after final sign-off for new revisions.' },
+
+        // File-Handover Terms (6)
+        { id: 'extra-17', group: 'extras', subcat: 'handover', title: 'Final Exports Included, Working Files Optional', script: 'Final publish-ready exports included; editable native project/source files require Source Kit add-on or {vipName}' },
+        { id: 'extra-18', group: 'extras', subcat: 'handover', title: 'Balance-Before-Master-Release Rule', script: 'Watermarked review links during revisions; full-res unwatermarked masters release upon final balance clearance' },
+        { id: 'extra-19', group: 'extras', subcat: 'handover', title: '30-Day Cloud Drive Storage Window', script: 'Delivered files hosted in client Drive folder for 30 days post-handoff—please download local backups' },
+        { id: 'extra-20', group: 'extras', subcat: 'handover', title: 'Single-Brand Commercial Usage Rights', script: 'Full commercial usage rights for client primary brand upon full payment; third-party resale excluded' },
+        { id: 'extra-21', group: 'extras', subcat: 'handover', title: 'Font & Asset License Disclosure', script: 'Handover README lists any free or commercial font/stock licenses required before internal editing' },
+        { id: 'extra-22', group: 'extras', subcat: 'handover', title: 'Clean Versioned Naming Convention', script: 'All finals delivered as vFINAL_Client_Channel_Date without draft clutter inside the release folder' },
+
+        // Client Prep Notes (5)
+        { id: 'extra-23', group: 'extras', subcat: 'client-prep', title: '50% Deposit & Kickoff Lock', script: '50% deposit reserves your calendar slot; production clock starts once raw assets and intake form arrive.' },
+        { id: 'extra-24', group: 'extras', subcat: 'client-prep', title: 'Single Decision-Maker Point of Contact', script: 'Please designate one primary reviewer to consolidate internal team notes before each revision round.' },
+        { id: 'extra-25', group: 'extras', subcat: 'client-prep', title: 'Brand Kit & Raw Upload Checklist', script: 'Upload logos (SVG/PNG), brand fonts, hex colors, and raw media into the kickoff folder before Day 1.' },
+        { id: 'extra-26', group: 'extras', subcat: 'client-prep', title: '48-Hour Client Review Window', script: 'Delivering feedback within 48 hours keeps your launch timeline locked; delays shift remaining milestones.' },
+        { id: 'extra-27', group: 'extras', subcat: 'client-prep', title: 'Async Communication Default', script: 'All milestones, drafts, and Q&A run asynchronously via our shared tracker—calls reserved for kickoff/VIP.' },
+
+        // Mochi & Sesame Desk Tips (6)
+        { id: 'extra-28', group: 'extras', subcat: 'desk-tips', buddy: 'mochi', title: 'Mochi Note: Protect Your Middle Tier', script: 'Mochi tip: Never discount Growth before offering Starter as a leaner option—your rate integrity stays intact!' },
+        { id: 'extra-29', group: 'extras', subcat: 'desk-tips', buddy: 'sesame', title: 'Sesame Note: Name Out-of-Scope Upfront', script: 'Sesame check: Listing 3 clear exclusions under each tier stops awkward "oh, I thought that was included" chats.' },
+        { id: 'extra-30', group: 'extras', subcat: 'desk-tips', buddy: 'mochi', title: 'Mochi Note: Turn Favors Into Add-Ons', script: 'Mochi tip: Every time a client asks "can you also tweak X?", turn X into a repeatable Add-On Menu item.' },
+        { id: 'extra-31', group: 'extras', subcat: 'desk-tips', buddy: 'sesame', title: 'Sesame Note: Keep Deliverables Tangible', script: 'Sesame check: Replace vague lines like "strategy support" with concrete counts like "2 hooks + 1 launch checklist".' },
+        { id: 'extra-32', group: 'extras', subcat: 'desk-tips', buddy: 'mochi', title: 'Mochi Note: Send Two Formats Together', script: 'Mochi tip: Reply with a Short DM Pitch first, then attach your Notion Markdown Table once they ask for details.' },
+        { id: 'extra-33', group: 'extras', subcat: 'desk-tips', buddy: 'sesame', title: 'Sesame Note: Export Niche Snapshots', script: 'Sesame check: Save a .json preset whenever you tune prices for a client type so you can reload it in 2 clicks.' }
+      ];
+
+      // 4) 33x Custom Features Library (33 distinct customizable building blocks)
+      var CUSTOM_FEATURES_33 = [
+        // Modular Service Add-Ons (7)
+        { id: 'cust-01', group: 'custom', subcat: 'modular-addons', title: 'Custom Thumbnail / Cover Variant Pack', price: 95, unit: 'per 3 variants', script: '3 click-tested thumbnail or cover design variations tailored to [Topic / Platform].' },
+        { id: 'cust-02', group: 'custom', subcat: 'modular-addons', title: 'Platform Cross-Post Adaptation', price: 135, unit: 'per batch', script: 'Reformat primary deliverables for [LinkedIn / Reels / Newsletter] with native sizing and safe margins.' },
+        { id: 'cust-03', group: 'custom', subcat: 'modular-addons', title: 'Custom Motion Lower-Thirds Kit', price: 160, unit: 'flat fee', script: 'Branded animated titles, callouts, and lower-thirds customized in [Brand Colors / Font].' },
+        { id: 'cust-04', group: 'custom', subcat: 'modular-addons', title: 'Copywriting & Hook Rewrite Add-On', price: 140, unit: 'per campaign', script: 'Conversion copy polish plus 5 fresh opening hooks written for [Target Audience].' },
+        { id: 'cust-05', group: 'custom', subcat: 'modular-addons', title: 'Tracking Pixels & UTM Wiring', price: 110, unit: 'per funnel', script: 'Clean GA4, Meta Pixel, and UTM link setup verified on live test submissions.' },
+        { id: 'cust-06', group: 'custom', subcat: 'modular-addons', title: 'Localized Language Subtitles / Copy', price: 125, unit: 'per asset', script: 'Styled captions and translated text overlays prepared for [Language / Region] audience.' },
+        { id: 'cust-07', group: 'custom', subcat: 'modular-addons', title: 'Editable Source Master Bundle', price: 260, unit: 'flat fee', script: 'Packaged [Figma / Premiere / Notion] source workspace handed over with team usage notes.' },
+
+        // Niche-Specific Deliverables (7)
+        { id: 'cust-08', group: 'custom', subcat: 'niche-deliverables', title: 'YouTube Retention Cold-Open Edit', script: 'Custom 30-second high-retention cold open with pattern interrupts and motion text for [Channel Name].' },
+        { id: 'cust-09', group: 'custom', subcat: 'niche-deliverables', title: 'SaaS Product UI Demo Cutdown', script: 'Clean 60-second product walkthrough highlighting [3 Core Workflows] with zoomed cursor callouts.' },
+        { id: 'cust-10', group: 'custom', subcat: 'niche-deliverables', title: 'Creator Media Kit & Sponsor Sheet', script: '2-page sponsor-ready rate card featuring audience stats, past case wins, and [3 Tier Options].' },
+        { id: 'cust-11', group: 'custom', subcat: 'niche-deliverables', title: 'Lead Magnet PDF & Opt-In Cover', script: 'Designed [10-Page Guide / Checklist] with matching 3D mockup and email opt-in header.' },
+        { id: 'cust-12', group: 'custom', subcat: 'niche-deliverables', title: 'Podcast Show-Notes & Clip Pipeline', script: 'Episode summary, timestamped chapters, quote graphics, and [4 Vertical Highlight Clips].' },
+        { id: 'cust-13', group: 'custom', subcat: 'niche-deliverables', title: 'E-Commerce PDP Visual Stack', script: '5 conversion-focused product gallery graphics comparing features, sizing, and [Key Benefit].' },
+        { id: 'cust-14', group: 'custom', subcat: 'niche-deliverables', title: 'Executive LinkedIn Carousel Deck', script: '8-to-10 slide narrative carousel engineered for saves and inbound DMs on [Niche Topic].' },
+
+        // Custom Turnaround Options (6)
+        { id: 'cust-15', group: 'custom', subcat: 'custom-turnaround', title: 'Custom Rolling Weekly Drop Schedule', script: 'Fixed delivery every [Tuesday & Thursday by 4 PM] so your publishing calendar stays automatic.' },
+        { id: 'cust-16', group: 'custom', subcat: 'custom-turnaround', title: '48-Hour Launch Week Buffer', script: 'Reserved [Launch Week Dates] rapid turnaround window with priority morning revisions.' },
+        { id: 'cust-17', group: 'custom', subcat: 'custom-turnaround', title: 'Two-Phase Milestone Split', script: 'Phase 1 concept lock in [3 business days]; Phase 2 full production wrap in [4 business days].' },
+        { id: 'cust-18', group: 'custom', subcat: 'custom-turnaround', title: 'Async Batch Drop on Fridays', script: 'Complete weekly batch delivered every [Friday morning] ready for scheduled Monday publishing.' },
+        { id: 'cust-19', group: 'custom', subcat: 'custom-turnaround', title: 'Time-Zone Synced Handoff SLA', script: 'Drafts uploaded before [9:00 AM EST / PHT] so your team reviews cleanly within the same workday.' },
+        { id: 'cust-20', group: 'custom', subcat: 'custom-turnaround', title: 'Express Add-On Upgrade Option', script: 'Standard [5-day] turnaround included; upgrade any single milestone to [24-hour rush] anytime.' },
+
+        // Bespoke Revision & Support Terms (6)
+        { id: 'cust-21', group: 'custom', subcat: 'bespoke-support', title: 'Shared Slack / Discord Channel Access', script: 'Direct weekday channel access ([Mon–Fri, 24h reply SLA]) for fast questions and asset drops.' },
+        { id: 'cust-22', group: 'custom', subcat: 'bespoke-support', title: 'Bi-Weekly 20-Min Strategy Check-In', script: 'Two focused 20-minute sync calls per month reviewing metrics and upcoming [Campaign Goals].' },
+        { id: 'cust-23', group: 'custom', subcat: 'bespoke-support', title: 'Co-Pilot Notion Kanban Tracker', script: 'Live client portal tracking Request -> In Progress -> Review -> Approved for [Team Members].' },
+        { id: 'cust-24', group: 'custom', subcat: 'bespoke-support', title: 'Post-Launch 21-Day Bug & Polish Window', script: '21 days of complimentary minor layout, link, or copy adjustments after [Launch Date].' },
+        { id: 'cust-25', group: 'custom', subcat: 'bespoke-support', title: 'Split-Review Milestone Guardrail', script: 'Up to [2 consolidated feedback rounds] per milestone logged directly via timestamped review link.' },
+        { id: 'cust-26', group: 'custom', subcat: 'bespoke-support', title: 'Quarterly Creative Audit & Refresh', script: 'End-of-quarter teardown refreshing top [3 Underperforming Assets] based on real engagement data.' },
+
+        // Tailorable Package Line Items (7)
+        { id: 'cust-27', group: 'custom', subcat: 'package-lines', title: 'Custom Deliverable Slot ([X] Assets)', script: '[4] flagship [deliverable type] crafted for [channel], including custom hook & CTA polish.' },
+        { id: 'cust-28', group: 'custom', subcat: 'package-lines', title: 'Split-Payment Billing Milestone Line', script: '50% upfront on kickoff ([Booking Date]) and 50% upon final pre-export approval.' },
+        { id: 'cust-29', group: 'custom', subcat: 'package-lines', title: 'White-Label Agency Partner Line', script: 'Unbranded client-ready handoff delivered under [Partner Agency Name] with strict NDA discretion.' },
+        { id: 'cust-30', group: 'custom', subcat: 'package-lines', title: 'A/B Test Readiness Bundle', script: 'Includes [2 alternate openings / hero headlines] formatted cleanly for paid or organic split tests.' },
+        { id: 'cust-31', group: 'custom', subcat: 'package-lines', title: 'Asset Repurposing Multiplier Line', script: 'Convert [1 flagship long-form piece] into [4 bite-sized social deliverables] in matching style.' },
+        { id: 'cust-32', group: 'custom', subcat: 'package-lines', title: 'Team Training & SOP Handoff Line', script: 'Includes a 1-page maintenance SOP + [10-minute Loom guide] so your staff can update templates.' },
+        { id: 'cust-33', group: 'custom', subcat: 'package-lines', title: 'Custom Retainer Rollover Clause', script: 'Up to [20% of unused monthly scope] rolls into the following cycle with 5-day advance notice.' }
+      ];
+
+      var ALL_LIBRARY_ITEMS = [].concat(
+        CORE_OFFER_LIBRARY_33,
+        STRATEGY_PLAYS_33,
+        EXTRAS_GUARDRAILS_33,
+        CUSTOM_FEATURES_33
+      );
+
+      var COMPANION_TIPS = {
+        mochi: [
+          'Mochi tip: Keep Growth roughly 2x–2.5x Starter so clients naturally anchor toward your middle tier!',
+          'Mochi tip: Clear revision caps ("2 revision rounds") prevent scope creep before kickoff.',
+          'Mochi tip: Add 1–2 low-friction items to your Add-On Menu so "can you also do X?" becomes an easy upsell.',
+          'Mochi tip: Use the Short DM Pitch tab when replying to warm inbound inquiries—speed wins leads!'
+        ],
+        sesame: [
+          'Sesame check: Always state what is NOT included right below deliverables—transparency builds senior trust.',
+          'Sesame check: VIP should feel noticeably more hands-off than Growth (priority queue, Slack, or source files).',
+          'Sesame check: Export a .json preset whenever you customize a niche so you can reuse it in 5 seconds.',
+          'Sesame check: Pair your Notion Markdown Table with a 1-sentence booking CTA and deposit note.'
+        ]
+      };
+
+      /* ---------------------------------------------------------------------
+         Application State
+      --------------------------------------------------------------------- */
+      var licenseLevel = loadLicense(); // 'free' | 'pro' | 'business'
+      var state = loadState();
+      var activeView = 'builder';
+      var activeOutput = 'rate-card';
+      var dmTone = 'friendly';
+      var libGroup = 'all';
+      var libCategory = 'all';
+      var libQuery = '';
+      var customFeatureOverrides = {};
+      var companionState = loadCompanionState();
+
+      function loadLicense() {
+        try {
+          var v = localStorage.getItem(STORAGE_LICENSE_KEY);
+          if (v === 'pro' || v === 'business') return v;
+        } catch (e) {}
+        return 'free';
+      }
+
+      function saveLicense(level) {
+        licenseLevel = level;
+        try {
+          if (level === 'free') {
+            localStorage.removeItem(STORAGE_LICENSE_KEY);
+          } else {
+            localStorage.setItem(STORAGE_LICENSE_KEY, level);
+          }
+        } catch (e) {}
+      }
+
+      function hasAccess(required) {
+        if (!required || required === 'free') return true;
+        if (required === 'pro') return licenseLevel === 'pro' || licenseLevel === 'business';
+        if (required === 'business') return licenseLevel === 'business';
+        return false;
+      }
+
+      function clone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function defaultStateFromMode(modeId) {
+        var mode = MODES.find(function (m) { return m.id === modeId; }) || MODES[0];
+        return {
+          activeMode: mode.id,
+          theme: 'atelier',
+          profile: {
+            studioName: 'HandleVault Studio',
+            offerHeadline: mode.headline,
+            currency: '$',
+            contactHandle: '@handlevaultofficial',
+            bookingNote: '50% deposit to reserve slot · Clear revision caps · Scope boundaries apply'
+          },
+          tiers: clone(mode.tiers),
+          addOns: clone(mode.addOns)
+        };
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_STATE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.profile && Array.isArray(parsed.tiers) && parsed.tiers.length === 3 && Array.isArray(parsed.addOns)) {
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        return defaultStateFromMode('video');
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function loadCompanionState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_COMPANION_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return { buddy: 'mochi', tipIndex: 0, dismissed: false };
+      }
+
+      function saveCompanionState() {
+        try {
+          localStorage.setItem(STORAGE_COMPANION_KEY, JSON.stringify(companionState));
+        } catch (e) {}
+      }
+
+      /* ---------------------------------------------------------------------
+         Formatters & Generators
+      --------------------------------------------------------------------- */
+      function formatMoney(num) {
+        var n = Math.max(0, Number(num) || 0);
+        return state.profile.currency + n.toLocaleString('en-US');
+      }
+
+      function formatCadence(cad) {
+        if (cad === 'monthly') return '/mo';
+        if (cad === 'per-sprint') return '/sprint';
+        return 'one-time';
+      }
+
+      function interpolate(tpl) {
+        var s = state.tiers[0];
+        var g = state.tiers[1];
+        var v = state.tiers[2];
+        return String(tpl)
+          .replace(/\{starterName\}/g, s.name)
+          .replace(/\{starterPrice\}/g, formatMoney(s.price) + (s.cadence === 'monthly' ? '/mo' : ''))
+          .replace(/\{growthName\}/g, g.name)
+          .replace(/\{growthPrice\}/g, formatMoney(g.price) + (g.cadence === 'monthly' ? '/mo' : ''))
+          .replace(/\{growthRevisions\}/g, g.revisions)
+          .replace(/\{vipName\}/g, v.name)
+          .replace(/\{vipPrice\}/g, formatMoney(v.price) + (v.cadence === 'monthly' ? '/mo' : ''))
+          .replace(/\{studioName\}/g, state.profile.studioName);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      var GUARDRAIL_ITEMS = [
+        { key: 'extraRevisions', label: 'Extra revisions', includedText: 'Additional revisions within scope', excludedText: 'Extra revision rounds beyond cap' },
+        { key: 'rushTurnaround', label: 'Rush turnaround', includedText: 'Priority rush turnaround', excludedText: '24h rush turnaround' },
+        { key: 'sourceFiles', label: 'Raw / source files', includedText: 'Editable raw / source files', excludedText: 'Raw / editable source files' }
+      ];
+
+      function ensureTierGuardrails(tier) {
+        if (!tier.guardrails || typeof tier.guardrails !== 'object') {
+          tier.guardrails = {
+            extraRevisions: false,
+            rushTurnaround: false,
+            sourceFiles: false
+          };
+        }
+        return tier.guardrails;
+      }
+
+      function getTierIncludedGuardrails(tier) {
+        var g = ensureTierGuardrails(tier);
+        return GUARDRAIL_ITEMS.filter(function (item) { return !!g[item.key]; }).map(function (item) { return item.includedText; });
+      }
+
+      function getTierExclusionSummary(tier) {
+        var g = ensureTierGuardrails(tier);
+        var lockedOut = GUARDRAIL_ITEMS.filter(function (item) { return !g[item.key]; }).map(function (item) { return item.excludedText; });
+        var parts = [];
+        if (lockedOut.length) parts.push(lockedOut.join(', '));
+        if (tier.exclusions && tier.exclusions.trim()) parts.push(tier.exclusions.trim());
+        return parts.join(' · ') || 'Standard scope terms apply';
+      }
+
+      function buildNotionMarkdown() {
+        var p = state.profile;
+        var t = state.tiers;
+        var activeAddons = state.addOns.filter(function (a) { return a.enabled; });
+        var lines = [];
+        lines.push('# ' + p.offerHeadline);
+        lines.push('> Prepared by **' + p.studioName + '** · ' + p.bookingNote);
+        lines.push('');
+        lines.push('| Feature | ' + t.map(function (x) { return x.name + (x.recommended ? ' (Recommended)' : ''); }).join(' | ') + ' |');
+        lines.push('| --- | ' + t.map(function () { return '---'; }).join(' | ') + ' |');
+        lines.push('| **Investment** | ' + t.map(function (x) { return '**' + formatMoney(x.price) + '** ' + formatCadence(x.cadence); }).join(' | ') + ' |');
+        lines.push('| **Best For** | ' + t.map(function (x) { return x.audience; }).join(' | ') + ' |');
+        lines.push('| **Turnaround** | ' + t.map(function (x) { return x.turnaround; }).join(' | ') + ' |');
+        lines.push('| **Revision Cap** | ' + t.map(function (x) { return x.revisions; }).join(' | ') + ' |');
+
+        var allDelivPerTier = t.map(function (x) {
+          return x.deliverables.concat(getTierIncludedGuardrails(x));
+        });
+        var maxD = Math.max.apply(null, allDelivPerTier.map(function (arr) { return arr.length; }));
+        for (var i = 0; i < maxD; i++) {
+          lines.push('| ' + (i === 0 ? '**Deliverables**' : '') + ' | ' + allDelivPerTier.map(function (arr) { return arr[i] ? '✓ ' + arr[i] : '—'; }).join(' | ') + ' |');
+        }
+        lines.push('| **Out of Scope / Add-On** | ' + t.map(function (x) { return getTierExclusionSummary(x); }).join(' | ') + ' |');
+
+        if (activeAddons.length) {
+          lines.push('');
+          lines.push('## Optional Rush & Add-On Menu');
+          lines.push('| Add-On | Rate | Details |');
+          lines.push('| --- | --- | --- |');
+          activeAddons.forEach(function (a) {
+            lines.push('| **' + a.title + '** | ' + formatMoney(a.price) + ' (' + a.unit + ') | ' + a.desc + ' |');
+          });
+        }
+        lines.push('');
+        lines.push('**Book / Questions:** ' + p.contactHandle);
+        return lines.join('\n');
+      }
+
+      function buildDmPitch() {
+        var p = state.profile;
+        var s = state.tiers[0];
+        var g = state.tiers[1];
+        var v = state.tiers[2];
+        var activeAddons = state.addOns.filter(function (a) { return a.enabled; });
+        var tierLines = [s, g, v].map(function (t) {
+          var sample = t.deliverables.slice(0, 2).join(' + ');
+          return '• ' + t.name + ' (' + formatMoney(t.price) + ' ' + formatCadence(t.cadence) + '): ' + (sample || t.audience) + ' · ' + t.turnaround;
+        }).join('\n');
+
+        var addonLine = activeAddons.length
+          ? '\nOptional add-ons: ' + activeAddons.map(function (a) { return a.title + ' (' + formatMoney(a.price) + ')'; }).join(', ') + '.'
+          : '';
+
+        if (dmTone === 'direct') {
+          return 'Quick breakdown of my ' + p.offerHeadline + ':\n\n' + tierLines + addonLine + '\n\nMost clients pick ' + g.name + ' for the best scope & speed balance. Want me to hold a slot via ' + p.contactHandle + '?';
+        }
+        if (dmTone === 'consultative') {
+          return 'Thanks for sharing your goals! At ' + p.studioName + ', I structure ' + p.offerHeadline + ' into three clear tiers so you only pay for what you need:\n\n' + tierLines + '\n\nEvery tier includes locked scope boundaries (' + p.bookingNote + ').' + addonLine + '\n\nWhich tier feels closest to what you want to tackle first? Happy to tailor ' + g.name + ' via ' + p.contactHandle + '.';
+        }
+        return 'Hey! Excited to help with this. Here is how my packages at ' + p.studioName + ' work:\n\n' + tierLines + addonLine + '\n\nIf you are deciding between options, ' + g.name + ' is usually the sweet spot (' + g.turnaround + ', ' + g.revisions + '). Let me know which tier fits best! — ' + p.contactHandle;
+      }
+
+      function buildAddOnMenuText() {
+        var p = state.profile;
+        var active = state.addOns.filter(function (a) { return a.enabled; });
+        var lines = [
+          p.studioName + ' — Optional Rush, Add-Ons & Scope Boundaries',
+          '==========================================================',
+          ''
+        ];
+        if (active.length) {
+          lines.push('OPTIONAL ADD-ONS:');
+          active.forEach(function (a) {
+            lines.push('• ' + a.title + ' — ' + formatMoney(a.price) + ' (' + a.unit + ')');
+            lines.push('  ' + a.desc);
+          });
+        } else {
+          lines.push('No active add-ons enabled.');
+        }
+        lines.push('');
+        lines.push('TIER SCOPE BOUNDARIES (OUT OF SCOPE / PAID ADD-ON):');
+        state.tiers.forEach(function (t) {
+          lines.push('• ' + t.name + ': ' + getTierExclusionSummary(t));
+        });
+        lines.push('');
+        lines.push('Terms: ' + p.bookingNote + ' · Contact: ' + p.contactHandle);
+        return lines.join('\n');
+      }
+
+      function buildRateCardPlainText() {
+        var p = state.profile;
+        var lines = [p.studioName + ' — ' + p.offerHeadline, p.bookingNote, '----------------------------------------', ''];
+        state.tiers.forEach(function (t) {
+          lines.push(t.name.toUpperCase() + (t.recommended ? ' [RECOMMENDED]' : '') + ' — ' + formatMoney(t.price) + ' ' + formatCadence(t.cadence));
+          lines.push(t.audience);
+          lines.push('Turnaround: ' + t.turnaround + ' · Revisions: ' + t.revisions);
+          t.deliverables.concat(getTierIncludedGuardrails(t)).forEach(function (d) { lines.push('  + ' + d); });
+          lines.push('  Out of scope / Add-on: ' + getTierExclusionSummary(t));
+          lines.push('');
+        });
+        var activeAddons = state.addOns.filter(function (a) { return a.enabled; });
+        if (activeAddons.length) {
+          lines.push('OPTIONAL ADD-ONS:');
+          activeAddons.forEach(function (a) {
+            lines.push('  • ' + a.title + ': ' + formatMoney(a.price) + ' (' + a.unit + ') — ' + a.desc);
+          });
+          lines.push('');
+        }
+        lines.push('Book / Contact: ' + p.contactHandle);
+        return lines.join('\n');
+      }
+
+      function buildObjectionReplies() {
+        var p = state.profile;
+        var s = state.tiers[0];
+        var g = state.tiers[1];
+        var v = state.tiers[2];
+        var sPrice = formatMoney(s.price) + (s.cadence === 'monthly' ? '/mo' : (s.cadence === 'per-sprint' ? '/sprint' : ''));
+        var gPrice = formatMoney(g.price) + (g.cadence === 'monthly' ? '/mo' : (g.cadence === 'per-sprint' ? '/sprint' : ''));
+        var vPrice = formatMoney(v.price) + (v.cadence === 'monthly' ? '/mo' : (v.cadence === 'per-sprint' ? '/sprint' : ''));
+        var activeAddon = state.addOns.find(function (a) { return a.enabled; });
+        var addonPerk = activeAddon ? activeAddon.title + ' (' + formatMoney(activeAddon.price) + ' value)' : 'a priority turnaround upgrade';
+
+        return [
+          {
+            id: 'too-expensive',
+            prompt: '"Too expensive"',
+            context: 'Reframes flat package certainty vs. hidden revisions and hourly billing.',
+            reply: 'Totally understand checking ROI first! Cheaper quotes usually exclude ' + g.revisions + ', ' + g.turnaround + ' delivery, or clear scope boundaries. With ' + g.name + ' at ' + gPrice + ', everything is flat-rate with zero surprise add-on fees. If you want a lighter entry point, ' + s.name + ' (' + sPrice + ') covers the core essentials cleanly.'
+          },
+          {
+            id: 'start-small',
+            prompt: '"Can we start small?"',
+            context: 'Routes cautious leads into Starter without discounting Growth or VIP.',
+            reply: 'Yes—that is exactly why ' + s.name + ' (' + sPrice + ') exists! It gives us a focused pilot with ' + s.turnaround + ' turnaround and ' + s.revisions + ' so you can test my workflow at ' + p.studioName + ' first. Whenever you are ready to scale, we can step straight up to ' + g.name + ' (' + gPrice + ').'
+          },
+          {
+            id: 'discount',
+            prompt: '"Do you offer a discount?"',
+            context: 'Holds rate integrity while trading terms or pre-pay for an extra perk.',
+            reply: 'I keep my tier rates standardized (' + s.name + ' ' + sPrice + ' / ' + g.name + ' ' + gPrice + ' / ' + v.name + ' ' + vPrice + ') so every client gets equal turnaround quality. Instead of cutting scope, clients who pay in full upfront or commit to 2+ cycles receive ' + addonPerk + ' at no extra charge.'
+          }
+        ];
+      }
+
+      function buildObjectionRepliesText() {
+        return buildObjectionReplies().map(function (o) {
+          return o.prompt + '\n' + o.reply;
+        }).join('\n\n---\n\n');
+      }
+
+      function getActiveOutputText() {
+        if (activeOutput === 'notion') return buildNotionMarkdown();
+        if (activeOutput === 'dm') return buildDmPitch();
+        if (activeOutput === 'addons') return buildAddOnMenuText();
+        if (activeOutput === 'objections') return buildObjectionRepliesText();
+        return buildRateCardPlainText();
+      }
+
+      /* ---------------------------------------------------------------------
+         Theme & License UI
+      --------------------------------------------------------------------- */
+      function applyTheme(themeId) {
+        var found = THEMES.find(function (t) { return t.id === themeId; }) || THEMES[0];
+        if (!hasAccess(found.tier)) {
+          openUnlockModal('This theme requires ' + (found.tier === 'pro' ? 'Starter Pro ($4)' : 'Business ($12)') + '.');
+          renderThemeControls();
+          return;
+        }
+        state.theme = found.id;
+        document.documentElement.setAttribute('data-theme', found.id);
+        saveState();
+        renderThemeControls();
+      }
+
+      function renderThemeControls() {
+        var sel = document.getElementById('globalThemeSelect');
+        sel.innerHTML = THEMES.map(function (t) {
+          var locked = !hasAccess(t.tier);
+          var badge = t.tier === 'free' ? '' : (locked ? ' [Locked · ' + (t.tier === 'pro' ? 'Pro' : 'Biz') + ']' : ' [' + (t.tier === 'pro' ? 'Pro' : 'Biz') + ']');
+          return '<option value="' + t.id + '"' + (state.theme === t.id ? ' selected' : '') + '>' + escapeHtml(t.name + badge) + '</option>';
+        }).join('');
+
+        var grid = document.getElementById('themesGrid');
+        if (grid) {
+          grid.innerHTML = THEMES.map(function (t) {
+            var locked = !hasAccess(t.tier);
+            var active = state.theme === t.id;
+            var tierLabel = t.tier === 'free' ? 'Free Theme' : (t.tier === 'pro' ? 'Starter Pro ($4)' : 'Business ($12)');
+            return (
+              '<button type="button" class="theme-card' + (active ? ' active' : '') + '" data-theme-pick="' + t.id + '">' +
+                '<div class="swatches">' +
+                  t.swatches.map(function (c) { return '<span class="swatch" style="background:' + c + '"></span>'; }).join('') +
+                '</div>' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:6px;">' +
+                  '<strong style="font-size:13.5px;">' + escapeHtml(t.name) + '</strong>' +
+                  '<span style="font-size:11px;color:var(--text-muted);">' + (locked ? 'Locked' : (active ? 'Active' : tierLabel)) + '</span>' +
+                '</div>' +
+                '<span style="font-size:12px;color:var(--text-secondary);line-height:1.4;">' + escapeHtml(t.desc) + '</span>' +
+              '</button>'
+            );
+          }).join('');
+
+          grid.querySelectorAll('[data-theme-pick]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              applyTheme(btn.getAttribute('data-theme-pick'));
+            });
+          });
+        }
+      }
+
+      function renderLicenseBadge() {
+        var btn = document.getElementById('openUnlockBtn');
+        if (licenseLevel === 'business') {
+          btn.textContent = 'Business Unlocked';
+          btn.classList.add('unlocked');
+        } else if (licenseLevel === 'pro') {
+          btn.textContent = 'Starter Pro Unlocked';
+          btn.classList.add('unlocked');
+        } else {
+          btn.textContent = 'Unlock Pro / Biz';
+          btn.classList.remove('unlocked');
+        }
+      }
+
+      /* ---------------------------------------------------------------------
+         Renderers
+      --------------------------------------------------------------------- */
+      function renderHeroAndModes() {
+        var modeMeta = MODES.find(function (m) { return m.id === state.activeMode; }) || MODES[0];
+        document.getElementById('heroKicker').textContent = state.profile.studioName + ' · ' + modeMeta.label;
+
+        var s = state.tiers[0], g = state.tiers[1], v = state.tiers[2];
+        document.getElementById('anchorStrip').innerHTML =
+          '<div><div class="anchor-item-label">' + escapeHtml(s.name) + '</div><div class="anchor-item-price mono">' + escapeHtml(formatMoney(s.price)) + '</div></div>' +
+          '<span class="anchor-sep">/</span>' +
+          '<div><div class="anchor-item-label" style="color:var(--accent-highlight);font-weight:600;">' + escapeHtml(g.name) + '</div><div class="anchor-item-price mono">' + escapeHtml(formatMoney(g.price)) + '</div></div>' +
+          '<span class="anchor-sep">/</span>' +
+          '<div><div class="anchor-item-label">' + escapeHtml(v.name) + '</div><div class="anchor-item-price mono">' + escapeHtml(formatMoney(v.price)) + '</div></div>';
+
+        var bar = document.getElementById('modeBar');
+        bar.innerHTML = MODES.map(function (m) {
+          var locked = !hasAccess(m.access);
+          var active = state.activeMode === m.id;
+          return '<button type="button" class="mode-btn' + (active ? ' active' : '') + (locked ? ' locked' : '') + '" data-mode-id="' + m.id + '">' +
+            escapeHtml(m.label) + (locked ? ' (Locked)' : '') +
+            '</button>';
+        }).join('');
+
+        bar.querySelectorAll('[data-mode-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-mode-id');
+            var m = MODES.find(function (x) { return x.id === id; });
+            if (!m) return;
+            if (!hasAccess(m.access)) {
+              openUnlockModal('Preset "' + m.label + '" requires ' + (m.access === 'pro' ? 'Starter Pro ($4)' : 'Business ($12)') + '.');
+              return;
+            }
+            state.activeMode = m.id;
+            state.profile.offerHeadline = m.headline;
+            state.tiers = clone(m.tiers);
+            state.addOns = clone(m.addOns);
+            saveState();
+            renderAll();
+            setCompanionMessage('Loaded ' + m.label + ' starter packages!');
+          });
+        });
+      }
+
+      function renderCompanions() {
+        var bar = document.getElementById('companionBar');
+        var restore = document.getElementById('companionRestoreWrap');
+        if (companionState.dismissed) {
+          bar.classList.add('hidden');
+          restore.classList.remove('hidden');
+          return;
+        }
+        bar.classList.remove('hidden');
+        restore.classList.add('hidden');
+
+        var buddy = companionState.buddy === 'sesame' ? 'sesame' : 'mochi';
+        document.getElementById('buddyMochiBtn').classList.toggle('active', buddy === 'mochi');
+        document.getElementById('buddySesameBtn').classList.toggle('active', buddy === 'sesame');
+
+        var tips = COMPANION_TIPS[buddy];
+        var tip = tips[companionState.tipIndex % tips.length];
+        document.getElementById('companionMsg').innerHTML = '<strong>' + (buddy === 'mochi' ? 'Mochi' : 'Sesame') + ':</strong> ' + escapeHtml(tip.replace(/^(Mochi tip:|Sesame check:)\s*/, ''));
+      }
+
+      function setCompanionMessage(customText) {
+        if (companionState.dismissed) return;
+        var buddy = companionState.buddy === 'sesame' ? 'Sesame' : 'Mochi';
+        document.getElementById('companionMsg').innerHTML = '<strong>' + buddy + ':</strong> ' + escapeHtml(customText);
+      }
+
+      function renderCurrencySwitcher() {
+        var cur = state.profile.currency || '$';
+        var isPreset = cur === '$' || cur === '₱';
+        document.querySelectorAll('#currencySwitcher .curr-btn').forEach(function (btn) {
+          var val = btn.getAttribute('data-curr');
+          var active = (val === cur) || (val === 'custom' && !isPreset);
+          btn.classList.toggle('active', active);
+        });
+        var customInput = document.getElementById('customCurrencyInput');
+        if (!isPreset) {
+          customInput.classList.remove('hidden');
+          customInput.value = cur;
+        } else {
+          customInput.classList.add('hidden');
+        }
+      }
+
+      function renderTierJumpBar() {
+        var bar = document.getElementById('tierJumpBar');
+        if (!bar) return;
+        var s = state.tiers[0], g = state.tiers[1], v = state.tiers[2];
+        var sPrice = Number(s.price) || 0;
+        var gPrice = Number(g.price) || 0;
+        var vPrice = Number(v.price) || 0;
+
+        var diffSG = gPrice - sPrice;
+        var pctSG = sPrice > 0 ? Math.round((diffSG / sPrice) * 100) : (diffSG > 0 ? 100 : 0);
+        var diffGV = vPrice - gPrice;
+        var pctGV = gPrice > 0 ? Math.round((diffGV / gPrice) * 100) : (diffGV > 0 ? 100 : 0);
+
+        var fmtDiff = function (d) {
+          return (d >= 0 ? '+' : '-') + formatMoney(Math.abs(d));
+        };
+
+        var tipText = 'Well-spaced anchor ladder — Growth sits cleanly between Starter and VIP.';
+        var isWarn = false;
+        if (diffSG <= 0 || diffGV <= 0) {
+          tipText = 'Tip: Make sure each tier increases in price so clients clearly see the step-up value.';
+          isWarn = true;
+        } else if (pctSG < 35 || pctGV < 35) {
+          tipText = 'Tip: Price jump under 35% may feel too close—widen the gap (aim for +40% to +150%) to guide clients to ' + g.name + '.';
+          isWarn = true;
+        }
+
+        bar.innerHTML =
+          '<div class="jump-metrics">' +
+            '<div class="jump-chip">' +
+              '<span class="jump-label">' + escapeHtml(s.name) + ' &rarr; ' + escapeHtml(g.name) + ':</span>' +
+              '<span class="jump-val mono">' + escapeHtml(fmtDiff(diffSG)) + ' (' + (pctSG >= 0 ? '+' : '') + pctSG + '%)</span>' +
+            '</div>' +
+            '<span aria-hidden="true" style="color:var(--border-strong);">|</span>' +
+            '<div class="jump-chip">' +
+              '<span class="jump-label">' + escapeHtml(g.name) + ' &rarr; ' + escapeHtml(v.name) + ':</span>' +
+              '<span class="jump-val mono">' + escapeHtml(fmtDiff(diffGV)) + ' (' + (pctGV >= 0 ? '+' : '') + pctGV + '%)</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="jump-tip' + (isWarn ? ' warn' : '') + '">' + escapeHtml(tipText) + '</div>';
+      }
+
+      function renderStudioInputs() {
+        document.getElementById('studioNameInput').value = state.profile.studioName;
+        document.getElementById('offerTitleInput').value = state.profile.offerHeadline;
+        document.getElementById('contactHandleInput').value = state.profile.contactHandle;
+        document.getElementById('bookingNoteInput').value = state.profile.bookingNote;
+        renderCurrencySwitcher();
+      }
+
+      function renderTiersGrid() {
+        var grid = document.getElementById('tiersGrid');
+        grid.innerHTML = state.tiers.map(function (tier, tIdx) {
+          var guardrails = ensureTierGuardrails(tier);
+          var deliverablesHtml = tier.deliverables.map(function (d, dIdx) {
+            return (
+              '<div class="item-row">' +
+                '<input class="input-control" type="text" value="' + escapeHtml(d) + '" data-deliv-edit="' + tIdx + ':' + dIdx + '" aria-label="Deliverable ' + (dIdx + 1) + '" />' +
+                '<button type="button" class="btn btn-icon" data-deliv-del="' + tIdx + ':' + dIdx + '" aria-label="Remove deliverable">&times;</button>' +
+              '</div>'
+            );
+          }).join('');
+
+          var guardrailsHtml = GUARDRAIL_ITEMS.map(function (item) {
+            var isInc = !!guardrails[item.key];
+            return (
+              '<div class="guardrail-item">' +
+                '<span>' + escapeHtml(item.label) + '</span>' +
+                '<button type="button" class="guardrail-state-btn' + (isInc ? ' included' : '') + '" data-guard-toggle="' + tIdx + ':' + item.key + '">' +
+                  (isInc ? 'Included in tier' : 'Out of scope / Add-on') +
+                '</button>' +
+              '</div>'
+            );
+          }).join('');
+
+          return (
+            '<article class="tier-card' + (tier.recommended ? ' recommended' : '') + '">' +
+              '<div class="tier-top">' +
+                '<div style="flex:1;min-width:0;">' +
+                  '<label class="field-label">Package Name</label>' +
+                  '<input class="input-control" style="font-weight:700;" type="text" value="' + escapeHtml(tier.name) + '" data-tier-field="' + tIdx + ':name" />' +
+                '</div>' +
+                '<button type="button" class="btn btn-sm ' + (tier.recommended ? 'btn-accent' : '') + '" data-tier-rec="' + tIdx + '">' +
+                  (tier.recommended ? '★ Recommended' : '☆ Highlight') +
+                '</button>' +
+              '</div>' +
+
+              '<div class="two-col">' +
+                '<div>' +
+                  '<label class="field-label">Price (' + escapeHtml(state.profile.currency) + ')</label>' +
+                  '<input class="input-control mono" type="number" min="0" step="25" value="' + tier.price + '" data-tier-field="' + tIdx + ':price" />' +
+                '</div>' +
+                '<div>' +
+                  '<label class="field-label">Cadence</label>' +
+                  '<select class="select-control" data-tier-field="' + tIdx + ':cadence">' +
+                    '<option value="one-time"' + (tier.cadence === 'one-time' ? ' selected' : '') + '>One-time</option>' +
+                    '<option value="monthly"' + (tier.cadence === 'monthly' ? ' selected' : '') + '>Monthly</option>' +
+                    '<option value="per-sprint"' + (tier.cadence === 'per-sprint' ? ' selected' : '') + '>Per sprint</option>' +
+                  '</select>' +
+                '</div>' +
+              '</div>' +
+
+              '<div>' +
+                '<label class="field-label">Best For / Audience</label>' +
+                '<input class="input-control" type="text" value="' + escapeHtml(tier.audience) + '" data-tier-field="' + tIdx + ':audience" />' +
+              '</div>' +
+
+              '<div class="two-col">' +
+                '<div>' +
+                  '<label class="field-label">Turnaround</label>' +
+                  '<input class="input-control" type="text" value="' + escapeHtml(tier.turnaround) + '" data-tier-field="' + tIdx + ':turnaround" />' +
+                '</div>' +
+                '<div>' +
+                  '<label class="field-label">Revision Cap</label>' +
+                  '<input class="input-control" type="text" value="' + escapeHtml(tier.revisions) + '" data-tier-field="' + tIdx + ':revisions" />' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="section-divider">' +
+                '<div class="list-header"><span>Included Deliverables</span><span class="mono" style="color:var(--text-muted);">' + tier.deliverables.length + '</span></div>' +
+                '<div class="item-rows">' + deliverablesHtml + '</div>' +
+                '<div class="add-row">' +
+                  '<input class="input-control" type="text" placeholder="Add deliverable..." data-deliv-new="' + tIdx + '" />' +
+                  '<button type="button" class="btn btn-sm" data-deliv-add="' + tIdx + '">Add</button>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="section-divider">' +
+                '<div class="list-header"><span>Scope Guardrails</span><span style="font-size:11px;color:var(--text-muted);">Click to toggle</span></div>' +
+                '<div class="guardrail-list">' + guardrailsHtml + '</div>' +
+                '<label class="field-label">Additional Out-of-Scope / Boundary Notes</label>' +
+                '<textarea class="textarea-control" data-tier-field="' + tIdx + ':exclusions">' + escapeHtml(tier.exclusions) + '</textarea>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        // Wire tier field events
+        grid.querySelectorAll('[data-tier-field]').forEach(function (el) {
+          el.addEventListener('input', function () {
+            var parts = el.getAttribute('data-tier-field').split(':');
+            var idx = Number(parts[0]);
+            var key = parts[1];
+            state.tiers[idx][key] = key === 'price' ? Math.max(0, Number(el.value) || 0) : el.value;
+            saveState();
+            renderHeroAndModes();
+            renderTierJumpBar();
+          });
+        });
+
+        grid.querySelectorAll('[data-guard-toggle]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var parts = btn.getAttribute('data-guard-toggle').split(':');
+            var idx = Number(parts[0]);
+            var key = parts[1];
+            var g = ensureTierGuardrails(state.tiers[idx]);
+            g[key] = !g[key];
+            saveState();
+            renderTiersGrid();
+          });
+        });
+
+        grid.querySelectorAll('[data-tier-rec]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = Number(btn.getAttribute('data-tier-rec'));
+            state.tiers.forEach(function (t, i) { t.recommended = i === idx; });
+            saveState();
+            renderTiersGrid();
+            renderHeroAndModes();
+          });
+        });
+
+        grid.querySelectorAll('[data-deliv-edit]').forEach(function (el) {
+          el.addEventListener('input', function () {
+            var parts = el.getAttribute('data-deliv-edit').split(':');
+            state.tiers[Number(parts[0])].deliverables[Number(parts[1])] = el.value;
+            saveState();
+          });
+        });
+
+        grid.querySelectorAll('[data-deliv-del]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var parts = btn.getAttribute('data-deliv-del').split(':');
+            state.tiers[Number(parts[0])].deliverables.splice(Number(parts[1]), 1);
+            saveState();
+            renderTiersGrid();
+          });
+        });
+
+        grid.querySelectorAll('[data-deliv-add]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var tIdx = Number(btn.getAttribute('data-deliv-add'));
+            var input = grid.querySelector('[data-deliv-new="' + tIdx + '"]');
+            var val = input.value.trim();
+            if (!val) return;
+            state.tiers[tIdx].deliverables.push(val);
+            saveState();
+            renderTiersGrid();
+          });
+        });
+
+        grid.querySelectorAll('[data-deliv-new]').forEach(function (input) {
+          input.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              var tIdx = input.getAttribute('data-deliv-new');
+              grid.querySelector('[data-deliv-add="' + tIdx + '"]').click();
+            }
+          });
+        });
+      }
+
+      function renderAddOns() {
+        var activeCount = state.addOns.filter(function (a) { return a.enabled; }).length;
+        document.getElementById('addonCountLabel').textContent = activeCount + ' of ' + state.addOns.length + ' active';
+
+        var list = document.getElementById('addonList');
+        if (!state.addOns.length) {
+          list.innerHTML = '<p style="font-size:13px;color:var(--text-muted);margin:0;">No add-ons yet. Add an upgrade below or from the 33x Library.</p>';
+          return;
+        }
+
+        list.innerHTML = state.addOns.map(function (a, idx) {
+          return (
+            '<div class="addon-row">' +
+              '<input type="checkbox" ' + (a.enabled ? 'checked' : '') + ' data-addon-toggle="' + idx + '" aria-label="Enable ' + escapeHtml(a.title) + '" />' +
+              '<input class="input-control" type="text" value="' + escapeHtml(a.title) + '" data-addon-edit="' + idx + ':title" aria-label="Add-on title" />' +
+              '<input class="input-control mono" type="number" min="0" step="10" value="' + a.price + '" data-addon-edit="' + idx + ':price" aria-label="Add-on price" />' +
+              '<input class="input-control" type="text" value="' + escapeHtml(a.unit) + '" data-addon-edit="' + idx + ':unit" aria-label="Add-on unit" />' +
+              '<input class="input-control" type="text" value="' + escapeHtml(a.desc) + '" data-addon-edit="' + idx + ':desc" aria-label="Add-on description" />' +
+              '<button type="button" class="btn btn-icon" data-addon-del="' + idx + '" aria-label="Remove add-on">&times;</button>' +
+            '</div>'
+          );
+        }).join('');
+
+        list.querySelectorAll('[data-addon-toggle]').forEach(function (cb) {
+          cb.addEventListener('change', function () {
+            state.addOns[Number(cb.getAttribute('data-addon-toggle'))].enabled = cb.checked;
+            saveState();
+            renderAddOns();
+          });
+        });
+
+        list.querySelectorAll('[data-addon-edit]').forEach(function (el) {
+          el.addEventListener('input', function () {
+            var parts = el.getAttribute('data-addon-edit').split(':');
+            var idx = Number(parts[0]);
+            var key = parts[1];
+            state.addOns[idx][key] = key === 'price' ? Math.max(0, Number(el.value) || 0) : el.value;
+            saveState();
+          });
+        });
+
+        list.querySelectorAll('[data-addon-del]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.addOns.splice(Number(btn.getAttribute('data-addon-del')), 1);
+            saveState();
+            renderAddOns();
+          });
+        });
+      }
+
+      function renderOutputs() {
+        var container = document.getElementById('outputContainer');
+        document.getElementById('dmToneGroup').classList.toggle('hidden', activeOutput !== 'dm');
+        document.getElementById('printRateCardBtn').classList.toggle('hidden', activeOutput !== 'rate-card');
+
+        var activeAddons = state.addOns.filter(function (a) { return a.enabled; });
+
+        if (activeOutput === 'rate-card') {
+          var cardsHtml = state.tiers.map(function (t) {
+            var combinedDeliv = t.deliverables.concat(getTierIncludedGuardrails(t));
+            return (
+              '<div class="rate-tier-box' + (t.recommended ? ' recommended' : '') + '">' +
+                '<div>' +
+                  '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">' +
+                    '<strong style="font-size:17px;">' + escapeHtml(t.name) + '</strong>' +
+                    (t.recommended ? '<span style="font-size:11.5px;font-weight:700;color:var(--accent-highlight);">Most Popular</span>' : '') +
+                  '</div>' +
+                  '<p style="margin:6px 0 0;font-size:13px;color:var(--text-secondary);">' + escapeHtml(t.audience) + '</p>' +
+                  '<div class="rate-price mono">' + escapeHtml(formatMoney(t.price)) + ' <span style="font-size:12px;font-weight:500;color:var(--text-muted);">' + escapeHtml(formatCadence(t.cadence)) + '</span></div>' +
+                  '<div class="rate-meta">Turnaround: ' + escapeHtml(t.turnaround) + ' · ' + escapeHtml(t.revisions) + '</div>' +
+                  '<ul class="rate-ul">' +
+                    combinedDeliv.map(function (d) { return '<li>+ ' + escapeHtml(d) + '</li>'; }).join('') +
+                  '</ul>' +
+                '</div>' +
+                '<div style="margin-top:18px;padding-top:12px;border-top:1px solid var(--border-hairline);font-size:12px;color:var(--text-muted);">' +
+                  '<strong>Out of scope / Add-on:</strong> ' + escapeHtml(getTierExclusionSummary(t)) +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+
+          var addonsHtml = activeAddons.length
+            ? '<div style="margin-top:26px;padding-top:20px;border-top:1px solid var(--border-hairline);">' +
+                '<h3 style="margin:0 0 12px;font-size:15px;">Optional Rush &amp; Add-On Upgrades</h3>' +
+                '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">' +
+                  activeAddons.map(function (a) {
+                    return '<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--border-hairline);border-radius:var(--radius-sm);background:var(--bg-canvas);">' +
+                      '<div><strong style="font-size:13px;">' + escapeHtml(a.title) + '</strong><div style="font-size:12px;color:var(--text-secondary);">' + escapeHtml(a.desc) + '</div></div>' +
+                      '<div style="text-align:right;white-space:nowrap;"><strong class="mono" style="font-size:13.5px;">' + escapeHtml(formatMoney(a.price)) + '</strong><div style="font-size:11px;color:var(--text-muted);">' + escapeHtml(a.unit) + '</div></div>' +
+                    '</div>';
+                  }).join('') +
+                '</div>' +
+              '</div>'
+            : '';
+
+          container.innerHTML =
+            '<article class="rate-card-sheet">' +
+              '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--border-hairline);padding-bottom:16px;">' +
+                '<div>' +
+                  '<div style="font-size:12px;color:var(--text-muted);">' + escapeHtml(state.profile.studioName) + ' · Client Rate Card</div>' +
+                  '<h2 style="margin:4px 0 0;font-size:24px;">' + escapeHtml(state.profile.offerHeadline) + '</h2>' +
+                '</div>' +
+                '<div style="font-size:12.5px;color:var(--text-secondary);">' + escapeHtml(state.profile.bookingNote) + '</div>' +
+              '</div>' +
+              '<div class="rate-card-grid">' + cardsHtml + '</div>' +
+              addonsHtml +
+              '<div style="margin-top:22px;padding-top:14px;border-top:1px solid var(--border-hairline);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--text-muted);">' +
+                '<span>Book or inquire: ' + escapeHtml(state.profile.contactHandle) + '</span>' +
+                '<span>' + escapeHtml(state.profile.studioName) + '</span>' +
+              '</div>' +
+            '</article>';
+          return;
+        }
+
+        if (activeOutput === 'notion') {
+          var md = buildNotionMarkdown();
+          container.innerHTML =
+            '<div class="panel">' +
+              '<h2 class="panel-title">Notion Markdown Table</h2>' +
+              '<p class="panel-sub" style="margin-bottom:16px;">Paste directly into Notion—columns and checkmarks format automatically.</p>' +
+              '<div class="notion-table-wrap">' +
+                '<table class="preview-table">' +
+                  '<thead><tr><th>Feature</th>' + state.tiers.map(function (t) { return '<th>' + escapeHtml(t.name + (t.recommended ? ' (Recommended)' : '')) + '</th>'; }).join('') + '</tr></thead>' +
+                  '<tbody>' +
+                    '<tr><td><strong>Investment</strong></td>' + state.tiers.map(function (t) { return '<td class="mono"><strong>' + escapeHtml(formatMoney(t.price)) + '</strong> ' + escapeHtml(formatCadence(t.cadence)) + '</td>'; }).join('') + '</tr>' +
+                    '<tr><td><strong>Turnaround</strong></td>' + state.tiers.map(function (t) { return '<td>' + escapeHtml(t.turnaround) + '</td>'; }).join('') + '</tr>' +
+                    '<tr><td><strong>Revisions</strong></td>' + state.tiers.map(function (t) { return '<td>' + escapeHtml(t.revisions) + '</td>'; }).join('') + '</tr>' +
+                    '<tr><td><strong>Deliverables</strong></td>' + state.tiers.map(function (t) { return '<td>' + t.deliverables.concat(getTierIncludedGuardrails(t)).map(function (d) { return '✓ ' + escapeHtml(d); }).join('<br/>') + '</td>'; }).join('') + '</tr>' +
+                    '<tr><td><strong>Out of Scope</strong></td>' + state.tiers.map(function (t) { return '<td style="color:var(--text-muted);">' + escapeHtml(getTierExclusionSummary(t)) + '</td>'; }).join('') + '</tr>' +
+                  '</tbody>' +
+                '</table>' +
+              '</div>' +
+              '<div class="code-preview">' + escapeHtml(md) + '</div>' +
+            '</div>';
+          return;
+        }
+
+        if (activeOutput === 'dm') {
+          var pitch = buildDmPitch();
+          container.innerHTML =
+            '<div class="panel">' +
+              '<div class="panel-header"><div><h2 class="panel-title">Short DM Pitch (' + escapeHtml(dmTone) + ')</h2><p class="panel-sub">Ready for Instagram, X, LinkedIn, or fast inquiry replies.</p></div><span class="mono" style="font-size:12px;color:var(--text-muted);">' + pitch.length + ' chars</span></div>' +
+              '<div class="code-preview" style="font-family:var(--font-sans);color:var(--text-primary);font-size:14px;">' + escapeHtml(pitch) + '</div>' +
+            '</div>';
+          return;
+        }
+
+        if (activeOutput === 'objections') {
+          var replies = buildObjectionReplies();
+          container.innerHTML =
+            '<div class="panel">' +
+              '<div class="panel-header">' +
+                '<div>' +
+                  '<h2 class="panel-title">Client Objection Quick-Replies</h2>' +
+                  '<p class="panel-sub">Personalized with your live ' + escapeHtml(state.profile.currency) + ' prices, turnaround times, and tier names.</p>' +
+                '</div>' +
+              '</div>' +
+              '<div class="objection-grid">' +
+                replies.map(function (item) {
+                  return (
+                    '<article class="objection-card">' +
+                      '<div>' +
+                        '<div style="font-size:15px;font-weight:700;color:var(--text-primary);">' + escapeHtml(item.prompt) + '</div>' +
+                        '<p style="margin:4px 0 12px;font-size:12px;color:var(--text-muted);">' + escapeHtml(item.context) + '</p>' +
+                        '<p class="objection-quote">' + escapeHtml(item.reply) + '</p>' +
+                      '</div>' +
+                      '<div>' +
+                        '<button type="button" class="btn btn-sm btn-primary" data-obj-copy="' + item.id + '">Copy Reply</button>' +
+                      '</div>' +
+                    '</article>'
+                  );
+                }).join('') +
+              '</div>' +
+            '</div>';
+
+          container.querySelectorAll('[data-obj-copy]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var id = btn.getAttribute('data-obj-copy');
+              var match = replies.find(function (r) { return r.id === id; });
+              if (match) copyToClipboard(match.reply, btn, 'Copied!');
+            });
+          });
+          return;
+        }
+
+        // addons menu
+        var menuText = buildAddOnMenuText();
+        container.innerHTML =
+          '<div class="panel">' +
+            '<h2 class="panel-title">Add-On &amp; Scope Boundary Menu</h2>' +
+            '<p class="panel-sub" style="margin-bottom:14px;">Keep projects profitable when clients ask for rush turnarounds or extra assets.</p>' +
+            '<div class="code-preview">' + escapeHtml(menuText) + '</div>' +
+          '</div>';
+      }
+
+      function getLibraryItemResolved(item) {
+        var ov = customFeatureOverrides[item.id];
+        var text = (ov && typeof ov.text === 'string') ? ov.text : interpolate(item.script);
+        var price = (ov && ov.price !== undefined) ? ov.price : item.price;
+        var unit = (ov && typeof ov.unit === 'string') ? ov.unit : item.unit;
+        return { text: text, price: price, unit: unit, modified: !!ov };
+      }
+
+      function matchesQuickFilter(item, quickId) {
+        if (quickId === 'all') return true;
+        if (quickId === 'priced-addons') return item.price !== undefined;
+        if (quickId === 'turnaround-revisions') {
+          return item.subcat === 'turnaround' || item.subcat === 'revisions' || item.subcat === 'custom-turnaround' || item.subcat === 'extra-revisions';
+        }
+        if (quickId === 'sales-objections') {
+          return item.group === 'strategy' || item.subcat === 'summaries';
+        }
+        if (quickId === 'scope-handover') {
+          return item.subcat === 'boundaries' || item.subcat === 'handover' || item.subcat === 'client-prep' || item.subcat === 'inclusions';
+        }
+        if (quickId === 'desk-notes') return item.subcat === 'desk-tips';
+        if (quickId === 'customizable') return item.group === 'custom';
+        return item.subcat === quickId;
+      }
+
+      function renderLibrary() {
+        var groupBar = document.getElementById('libGroupBar');
+        groupBar.innerHTML = LIBRARY_GROUPS.map(function (g) {
+          return '<button type="button" class="lib-group-btn' + (libGroup === g.id ? ' active' : '') + '" data-lib-group="' + g.id + '">' +
+            '<span>' + escapeHtml(g.label) + '</span>' +
+            '<span class="mono" style="opacity:0.8;">(' + g.count + ')</span>' +
+          '</button>';
+        }).join('');
+        groupBar.querySelectorAll('[data-lib-group]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            libGroup = btn.getAttribute('data-lib-group');
+            libCategory = 'all';
+            renderLibrary();
+          });
+        });
+
+        var subcatMeta = {
+          all: {
+            'all': 'All (132)',
+            'priced-addons': 'Priced Add-Ons',
+            'turnaround-revisions': 'Turnaround & Revisions',
+            'sales-objections': 'Strategy & Objections',
+            'scope-handover': 'Scope & Handover',
+            'desk-notes': 'Mochi & Sesame Tips',
+            'customizable': 'Inline Customizable'
+          },
+          core: {
+            'all': 'All Core (33)',
+            'deliverables': 'Deliverables (6)',
+            'turnaround': 'Turnaround (5)',
+            'revisions': 'Revision Caps (5)',
+            'inclusions': 'Scope Inclusions (5)',
+            'onboarding': 'Onboarding (4)',
+            'bonuses': 'Bonus Assets (4)',
+            'summaries': 'Summary Lines (4)'
+          },
+          strategy: {
+            'all': 'All Strategy (33)',
+            'anchoring': 'Price Anchoring (6)',
+            'middle-tier': 'Middle-Tier Framing (6)',
+            'urgency': 'Urgency & Scarcity (5)',
+            'guarantees': 'Risk Reversal (5)',
+            'objections': 'Objection Handlers (6)',
+            'retainers': 'Upsell & Retainers (5)'
+          },
+          extras: {
+            'all': 'All Extras (33)',
+            'boundaries': 'Out-of-Scope (6)',
+            'rush-fees': 'Rush Fee Rules (5)',
+            'extra-revisions': 'Extra Revisions (5)',
+            'handover': 'File Handover (6)',
+            'client-prep': 'Client Prep Notes (5)',
+            'desk-tips': 'Mochi & Sesame Tips (6)'
+          },
+          custom: {
+            'all': 'All Custom (33)',
+            'modular-addons': 'Modular Add-Ons (7)',
+            'niche-deliverables': 'Niche Deliverables (7)',
+            'custom-turnaround': 'Custom Turnaround (6)',
+            'bespoke-support': 'Support Terms (6)',
+            'package-lines': 'Package Line Items (7)'
+          }
+        };
+
+        var activeMap = subcatMeta[libGroup] || subcatMeta.all;
+        var catBar = document.getElementById('libCategoryBar');
+        catBar.innerHTML = Object.keys(activeMap).map(function (key) {
+          return '<button type="button" class="mode-btn' + (libCategory === key ? ' active' : '') + '" data-lib-cat="' + key + '">' + escapeHtml(activeMap[key]) + '</button>';
+        }).join('');
+        catBar.querySelectorAll('[data-lib-cat]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            libCategory = btn.getAttribute('data-lib-cat');
+            renderLibrary();
+          });
+        });
+
+        var q = libQuery.trim().toLowerCase();
+        var items = ALL_LIBRARY_ITEMS.filter(function (item) {
+          if (libGroup !== 'all' && item.group !== libGroup) return false;
+          if (!matchesQuickFilter(item, libCategory)) return false;
+          if (!q) return true;
+          var res = getLibraryItemResolved(item);
+          return item.title.toLowerCase().includes(q) ||
+            item.script.toLowerCase().includes(q) ||
+            res.text.toLowerCase().includes(q) ||
+            item.subcat.toLowerCase().includes(q);
+        });
+
+        var countEl = document.getElementById('libResultCount');
+        if (countEl) {
+          countEl.textContent = items.length + ' of ' + ALL_LIBRARY_ITEMS.length + ' items';
+        }
+
+        var grid = document.getElementById('libGrid');
+        if (!items.length) {
+          grid.innerHTML = '<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--text-muted);">No matching items found across the 4&times;33 libraries. Try clearing your search or switching groups.</div>';
+          return;
+        }
+
+        var groupLabels = {
+          core: 'Core Offer',
+          strategy: 'Strategy Play',
+          extras: 'Extras & Guardrails',
+          custom: 'Custom Feature'
+        };
+        var subLabels = {
+          'deliverables': 'Deliverable',
+          'turnaround': 'Turnaround',
+          'revisions': 'Revision Cap',
+          'inclusions': 'Inclusion',
+          'onboarding': 'Onboarding',
+          'bonuses': 'Bonus Asset',
+          'summaries': 'Summary Line',
+          'anchoring': 'Price Anchor',
+          'middle-tier': 'Middle-Tier Play',
+          'urgency': 'Urgency / Scarcity',
+          'guarantees': 'Guarantee',
+          'objections': 'Objection Handler',
+          'retainers': 'Upsell / Retainer',
+          'boundaries': 'Out-of-Scope',
+          'rush-fees': 'Rush Fee Rule',
+          'extra-revisions': 'Extra Revision',
+          'handover': 'File Handover',
+          'client-prep': 'Client Prep Note',
+          'desk-tips': 'Desk Companion Tip',
+          'modular-addons': 'Modular Add-On',
+          'niche-deliverables': 'Niche Deliverable',
+          'custom-turnaround': 'Custom Turnaround',
+          'bespoke-support': 'Support Term',
+          'package-lines': 'Package Line'
+        };
+
+        grid.innerHTML = items.map(function (item) {
+          var res = getLibraryItemResolved(item);
+          var bodyHtml = '';
+          var actionButtons = '<button type="button" class="btn btn-sm" data-lib-copy="' + item.id + '">Copy</button>';
+          var rightButtons = '';
+
+          if (item.group === 'custom') {
+            bodyHtml =
+              '<div class="custom-edit-box">' +
+                '<div class="custom-edit-label">' +
+                  '<span>Customize Before Inserting</span>' +
+                  (res.modified ? '<button type="button" class="btn btn-sm" style="padding:2px 7px;font-size:11px;" data-custom-reset="' + item.id + '">Reset</button>' : '') +
+                '</div>' +
+                '<textarea class="custom-edit-textarea" data-custom-text="' + item.id + '">' + escapeHtml(res.text) + '</textarea>' +
+                (item.price !== undefined
+                  ? '<div class="custom-price-row">' +
+                      '<input class="input-control mono" type="number" min="0" step="5" data-custom-price="' + item.id + '" value="' + Number(res.price || 0) + '" aria-label="Custom price" />' +
+                      '<input class="input-control" type="text" data-custom-unit="' + item.id + '" value="' + escapeHtml(res.unit || '') + '" placeholder="unit" aria-label="Custom unit" />' +
+                    '</div>'
+                  : '') +
+              '</div>';
+
+            rightButtons = state.tiers.map(function (t, tIdx) {
+              return '<button type="button" class="btn btn-sm" data-lib-insert-tier="' + item.id + ':' + tIdx + '">+ ' + escapeHtml(t.name) + '</button>';
+            }).join('');
+            if (item.price !== undefined) {
+              rightButtons += '<button type="button" class="btn btn-sm btn-primary" data-lib-add-upsell="' + item.id + '">+ Add-On Menu</button>';
+            }
+          } else {
+            bodyHtml = '<p class="lib-script">' + escapeHtml(res.text) + '</p>';
+
+            if (item.group === 'core') {
+              if (item.applyTurnaround) {
+                rightButtons = state.tiers.map(function (t, tIdx) {
+                  return '<button type="button" class="btn btn-sm" data-lib-set-turnaround="' + item.id + ':' + tIdx + '">Set ' + escapeHtml(t.name) + '</button>';
+                }).join('');
+              } else if (item.applyRevisions) {
+                rightButtons = state.tiers.map(function (t, tIdx) {
+                  return '<button type="button" class="btn btn-sm" data-lib-set-revisions="' + item.id + ':' + tIdx + '">Set ' + escapeHtml(t.name) + '</button>';
+                }).join('');
+              } else {
+                rightButtons = state.tiers.map(function (t, tIdx) {
+                  return '<button type="button" class="btn btn-sm" data-lib-insert-tier="' + item.id + ':' + tIdx + '">+ ' + escapeHtml(t.name) + '</button>';
+                }).join('');
+              }
+            } else if (item.group === 'strategy') {
+              rightButtons = '<button type="button" class="btn btn-sm" data-lib-booking-note="' + item.id + '">+ Booking Note</button>' +
+                '<button type="button" class="btn btn-sm" data-lib-insert-tier="' + item.id + ':1">+ ' + escapeHtml(state.tiers[1].name) + '</button>';
+              if (item.price !== undefined) {
+                rightButtons += '<button type="button" class="btn btn-sm btn-primary" data-lib-add-upsell="' + item.id + '">+ Add-On Menu</button>';
+              }
+            } else if (item.group === 'extras') {
+              if (item.subcat === 'rush-fees' || item.subcat === 'extra-revisions') {
+                rightButtons = '<button type="button" class="btn btn-sm btn-primary" data-lib-add-upsell="' + item.id + '">+ Add-On Menu</button>';
+              } else if (item.subcat === 'boundaries' || item.subcat === 'handover') {
+                rightButtons = '<button type="button" class="btn btn-sm" data-lib-add-guard="' + item.id + '">+ All Boundaries</button>';
+              } else if (item.subcat === 'client-prep') {
+                rightButtons = '<button type="button" class="btn btn-sm" data-lib-booking-note="' + item.id + '">+ Booking Note</button>';
+              } else if (item.subcat === 'desk-tips') {
+                rightButtons = '<button type="button" class="btn btn-sm btn-accent" data-lib-desk-tip="' + item.id + '">Show in Desk Bar</button>';
+              }
+            }
+          }
+
+          return (
+            '<article class="lib-card">' +
+              '<div>' +
+                '<div class="lib-meta">' +
+                  '<span>' + escapeHtml(groupLabels[item.group]) + ' · ' + escapeHtml(subLabels[item.subcat] || item.subcat) + '</span>' +
+                  (res.price !== undefined ? '<span class="mono">' + escapeHtml(formatMoney(res.price)) + ' / ' + escapeHtml(res.unit || 'flat fee') + '</span>' : '') +
+                '</div>' +
+                '<h3 style="margin:6px 0 0;font-size:15px;">' + escapeHtml(item.title) + '</h3>' +
+                bodyHtml +
+              '</div>' +
+              '<div class="lib-actions">' +
+                actionButtons +
+                '<div style="display:flex;gap:6px;flex-wrap:wrap;">' + rightButtons + '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        // Inline custom feature editor listeners
+        grid.querySelectorAll('[data-custom-text]').forEach(function (el) {
+          el.addEventListener('input', function () {
+            var id = el.getAttribute('data-custom-text');
+            var item = ALL_LIBRARY_ITEMS.find(function (x) { return x.id === id; });
+            if (!item) return;
+            if (!customFeatureOverrides[id]) {
+              customFeatureOverrides[id] = { text: el.value, price: item.price, unit: item.unit };
+            } else {
+              customFeatureOverrides[id].text = el.value;
+            }
+          });
+        });
+
+        grid.querySelectorAll('[data-custom-price]').forEach(function (el) {
+          el.addEventListener('input', function () {
+            var id = el.getAttribute('data-custom-price');
+            var item = ALL_LIBRARY_ITEMS.find(function (x) { return x.id === id; });
+            if (!item) return;
+            if (!customFeatureOverrides[id]) {
+              customFeatureOverrides[id] = { text: interpolate(item.script), price: Math.max(0, Number(el.value) || 0), unit: item.unit };
+            } else {
+              customFeatureOverrides[id].price = Math.max(0, Number(el.value) || 0);
+            }
+          });
+        });
+
+        grid.querySelectorAll('[data-custom-unit]').forEach(function (el) {
+          el.addEventListener('input', function () {
+            var id = el.getAttribute('data-custom-unit');
+            var item = ALL_LIBRARY_ITEMS.find(function (x) { return x.id === id; });
+            if (!item) return;
+            if (!customFeatureOverrides[id]) {
+              customFeatureOverrides[id] = { text: interpolate(item.script), price: item.price, unit: el.value };
+            } else {
+              customFeatureOverrides[id].unit = el.value;
+            }
+          });
+        });
+
+        grid.querySelectorAll('[data-custom-reset]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            delete customFeatureOverrides[btn.getAttribute('data-custom-reset')];
+            renderLibrary();
+          });
+        });
+
+        // Copy & Insert Handlers
+        grid.querySelectorAll('[data-lib-copy]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var item = ALL_LIBRARY_ITEMS.find(function (x) { return x.id === btn.getAttribute('data-lib-copy'); });
+            if (!item) return;
+            var res = getLibraryItemResolved(item);
+            copyToClipboard(res.text, btn, 'Copied!');
+          });
+        });
+
+        grid.querySelectorAll('[data-lib-insert-tier]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var parts = btn.getAttribute('data-lib-insert-tier').split(':');
+            var item = ALL_LIBRARY_ITEMS.find(function (x) { return x.id === parts[0]; });
+            var tIdx = Number(parts[1]);
+            if (!item || !state.tiers[tIdx]) return;
+            var res = getLibraryItemResolved(item);
+            state.tiers[tIdx].deliverables.push(res.text);
+            saveState();
+            renderTiersGrid();
+            flashButtonText(btn, 'Added!');
+            setCompanionMessage('Added "' + item.title + '" into ' + state.tiers[tIdx].name + '.');
+          });
+        });
+
+        grid.querySelectorAll('[data-lib-set-turnaround]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var parts = btn.getAttribute('data-lib-set-turnaround').split(':');
+            var item = ALL_LIBRARY_ITEMS.find(function (x) { return x.id === parts[0]; });
+            var tIdx = Number(parts[1]);
+            if (!item || !state.tiers[tIdx]) return;
+            state.tiers[tIdx].turnaround = item.applyTurnaround;
+            saveState();
+            renderTiersGrid();
+            flashButtonText(btn, 'Applied!');
+            setCompanionMessage('Updated ' + state.tiers[tIdx].name + ' turnaround to "' + item.applyTurnaround + '".');
+          });
+        });
+
+        grid.querySelectorAll('[data-lib-set-revisions]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var parts = btn.getAttribute('data-lib-set-revisions').split(':');
+            var item = ALL_LIBRARY_ITEMS.find(function (x) { return x.id === parts[0]; });
+            var tIdx = Number(parts[1]);
+            if (!item || !state.tiers[tIdx]) return;
+            state.tiers[tIdx].revisions = item.applyRevisions;
+            saveState();
+            renderTiersGrid();
+            flashButtonText(btn, 'Applied!');
+            setCompanionMessage('Updated ' + state.tiers[tIdx].name + ' revision cap to "' + item.applyRevisions + '".');
+          });
+        });
+
+        grid.querySelectorAll('[data-lib-add-upsell]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var item = ALL_LIBRARY_ITEMS.find(function (x) { return x.id === btn.getAttribute('data-lib-add-upsell'); });
+            if (!item) return;
+            var res = getLibraryItemResolved(item);
+            state.addOns.push({
+              id: 'lib-' + Date.now(),
+              title: item.title,
+              price: Number(res.price) || 150,
+              unit: (res.unit || '').trim() || 'flat fee',
+              desc: res.text,
+              enabled: true
+            });
+            saveState();
+            renderAddOns();
+            flashButtonText(btn, 'Added!');
+            setCompanionMessage('Added "' + item.title + '" to your Add-On Menu!');
+          });
+        });
+
+        grid.querySelectorAll('[data-lib-add-guard]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var item = ALL_LIBRARY_ITEMS.find(function (x) { return x.id === btn.getAttribute('data-lib-add-guard'); });
+            if (!item) return;
+            var res = getLibraryItemResolved(item);
+            state.tiers.forEach(function (t) {
+              t.exclusions = t.exclusions ? t.exclusions + ', ' + res.text : res.text;
+            });
+            saveState();
+            renderTiersGrid();
+            flashButtonText(btn, 'Applied!');
+            setCompanionMessage('Added scope guardrail to all 3 tiers.');
+          });
+        });
+
+        grid.querySelectorAll('[data-lib-booking-note]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var item = ALL_LIBRARY_ITEMS.find(function (x) { return x.id === btn.getAttribute('data-lib-booking-note'); });
+            if (!item) return;
+            var res = getLibraryItemResolved(item);
+            state.profile.bookingNote = res.text;
+            saveState();
+            renderStudioInputs();
+            if (activeView === 'outputs') renderOutputs();
+            flashButtonText(btn, 'Applied!');
+            setCompanionMessage('Updated your Scope & Booking Terms Note!');
+          });
+        });
+
+        grid.querySelectorAll('[data-lib-desk-tip]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var item = ALL_LIBRARY_ITEMS.find(function (x) { return x.id === btn.getAttribute('data-lib-desk-tip'); });
+            if (!item) return;
+            companionState.dismissed = false;
+            companionState.buddy = item.buddy === 'sesame' ? 'sesame' : 'mochi';
+            saveCompanionState();
+            renderCompanions();
+            var cleaned = interpolate(item.script).replace(/^(Mochi tip:|Sesame check:)\s*/, '');
+            setCompanionMessage(cleaned);
+            flashButtonText(btn, 'Shown!');
+          });
+        });
+      }
+
+      /* ---------------------------------------------------------------------
+         Utilities: Copy, View Switching, Unlock Modal
+      --------------------------------------------------------------------- */
+      function flashButtonText(btn, msg) {
+        var orig = btn.textContent;
+        btn.textContent = msg;
+        window.setTimeout(function () { btn.textContent = orig; }, 1500);
+      }
+
+      function copyToClipboard(text, btn, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            flashButtonText(btn, label || 'Copied!');
+            setCompanionMessage('Copied cleanly to your clipboard!');
+          }).catch(function () {
+            fallbackCopy(text, btn, label);
+          });
+        } else {
+          fallbackCopy(text, btn, label);
+        }
+      }
+
+      function fallbackCopy(text, btn, label) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          flashButtonText(btn, label || 'Copied!');
+        } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function switchView(viewId) {
+        activeView = viewId;
+        document.querySelectorAll('.nav-tab').forEach(function (tab) {
+          tab.classList.toggle('active', tab.getAttribute('data-view') === viewId);
+        });
+        document.querySelectorAll('.view-section').forEach(function (sec) {
+          sec.classList.toggle('hidden', sec.id !== 'view-' + viewId);
+        });
+        if (viewId === 'outputs') renderOutputs();
+        if (viewId === 'library') renderLibrary();
+        if (viewId === 'themes') renderThemeControls();
+      }
+
+      function openUnlockModal(note) {
+        var modal = document.getElementById('unlockModal');
+        var fb = document.getElementById('unlockFeedback');
+        fb.textContent = note || '';
+        fb.style.color = 'var(--text-secondary)';
+        modal.hidden = false;
+        document.getElementById('unlockCodeInput').focus();
+      }
+
+      function closeUnlockModal() {
+        document.getElementById('unlockModal').hidden = true;
+      }
+
+      function renderAll() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        renderLicenseBadge();
+        renderThemeControls();
+        renderHeroAndModes();
+        renderCompanions();
+        renderStudioInputs();
+        renderTierJumpBar();
+        renderTiersGrid();
+        renderAddOns();
+        if (activeView === 'outputs') renderOutputs();
+        if (activeView === 'library') renderLibrary();
+      }
+
+      /* ---------------------------------------------------------------------
+         Event Wiring
+      --------------------------------------------------------------------- */
+      document.querySelectorAll('.nav-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          switchView(tab.getAttribute('data-view'));
+        });
+      });
+
+      document.getElementById('globalThemeSelect').addEventListener('change', function (e) {
+        applyTheme(e.target.value);
+      });
+
+      document.getElementById('quickCopyBtn').addEventListener('click', function () {
+        copyToClipboard(getActiveOutputText(), document.getElementById('quickCopyBtn'), 'Copied!');
+      });
+
+      document.getElementById('copyOutputBtn').addEventListener('click', function () {
+        copyToClipboard(getActiveOutputText(), document.getElementById('copyOutputBtn'), 'Copied!');
+      });
+
+      document.getElementById('printRateCardBtn').addEventListener('click', function () {
+        window.print();
+      });
+
+      // Studio inputs
+      [
+        ['studioNameInput', 'studioName'],
+        ['offerTitleInput', 'offerHeadline'],
+        ['contactHandleInput', 'contactHandle'],
+        ['bookingNoteInput', 'bookingNote']
+      ].forEach(function (pair) {
+        var el = document.getElementById(pair[0]);
+        el.addEventListener('input', function () {
+          state.profile[pair[1]] = el.value;
+          saveState();
+          renderHeroAndModes();
+        });
+      });
+
+      // Quick Currency Switcher ($ / ₱ / Custom)
+      document.querySelectorAll('#currencySwitcher .curr-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var chosen = btn.getAttribute('data-curr');
+          var customInput = document.getElementById('customCurrencyInput');
+          if (chosen === 'custom') {
+            customInput.classList.remove('hidden');
+            if (state.profile.currency === '$' || state.profile.currency === '₱') {
+              state.profile.currency = '€';
+            }
+            customInput.value = state.profile.currency;
+            customInput.focus();
+          } else {
+            state.profile.currency = chosen;
+          }
+          saveState();
+          renderCurrencySwitcher();
+          renderHeroAndModes();
+          renderTierJumpBar();
+          renderTiersGrid();
+          renderAddOns();
+          if (activeView === 'outputs') renderOutputs();
+        });
+      });
+
+      document.getElementById('customCurrencyInput').addEventListener('input', function (e) {
+        var val = e.target.value.trim();
+        state.profile.currency = val || '$';
+        saveState();
+        renderHeroAndModes();
+        renderTierJumpBar();
+        renderTiersGrid();
+        renderAddOns();
+        if (activeView === 'outputs') renderOutputs();
+      });
+
+      // Add-on form
+      document.getElementById('addonForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var titleEl = document.getElementById('newAddonTitle');
+        var priceEl = document.getElementById('newAddonPrice');
+        var unitEl = document.getElementById('newAddonUnit');
+        var descEl = document.getElementById('newAddonDesc');
+        var title = titleEl.value.trim();
+        if (!title) return;
+        state.addOns.push({
+          id: 'addon-' + Date.now(),
+          title: title,
+          price: Math.max(0, Number(priceEl.value) || 0),
+          unit: unitEl.value.trim() || 'flat fee',
+          desc: descEl.value.trim() || 'Optional package upgrade.',
+          enabled: true
+        });
+        titleEl.value = '';
+        descEl.value = '';
+        saveState();
+        renderAddOns();
+      });
+
+      // Output format & DM tone tabs
+      document.querySelectorAll('[data-output]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeOutput = btn.getAttribute('data-output');
+          document.querySelectorAll('[data-output]').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          renderOutputs();
+        });
+      });
+
+      document.querySelectorAll('[data-tone]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          dmTone = btn.getAttribute('data-tone');
+          document.querySelectorAll('[data-tone]').forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          renderOutputs();
+        });
+      });
+
+      // Library search
+      document.getElementById('libSearchInput').addEventListener('input', function (e) {
+        libQuery = e.target.value;
+        renderLibrary();
+      });
+
+      // Companions
+      document.getElementById('buddyMochiBtn').addEventListener('click', function () {
+        companionState.buddy = 'mochi';
+        saveCompanionState();
+        renderCompanions();
+      });
+      document.getElementById('buddySesameBtn').addEventListener('click', function () {
+        companionState.buddy = 'sesame';
+        saveCompanionState();
+        renderCompanions();
+      });
+      document.getElementById('nextTipBtn').addEventListener('click', function () {
+        companionState.tipIndex = (companionState.tipIndex + 1) % 4;
+        saveCompanionState();
+        renderCompanions();
+      });
+      document.getElementById('hideCompanionsBtn').addEventListener('click', function () {
+        companionState.dismissed = true;
+        saveCompanionState();
+        renderCompanions();
+      });
+      document.getElementById('showCompanionsBtn').addEventListener('click', function () {
+        companionState.dismissed = false;
+        saveCompanionState();
+        renderCompanions();
+      });
+
+      // JSON Export / Import / Reset
+      document.getElementById('exportJsonBtn').addEventListener('click', function () {
+        var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'handlevault-' + state.activeMode + '-preset.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        var msg = document.getElementById('presetStatusMsg');
+        msg.textContent = 'Exported JSON preset file.';
+        msg.style.color = 'var(--success-text)';
+      });
+
+      document.getElementById('importJsonInput').addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          var msg = document.getElementById('presetStatusMsg');
+          try {
+            var parsed = JSON.parse(String(reader.result));
+            if (!parsed || !parsed.profile || !Array.isArray(parsed.tiers) || parsed.tiers.length !== 3 || !Array.isArray(parsed.addOns)) {
+              throw new Error('Invalid HandleVault JSON preset structure.');
+            }
+            state = parsed;
+            if (!hasAccess((THEMES.find(function (t) { return t.id === state.theme; }) || {}).tier)) {
+              state.theme = 'atelier';
+            }
+            saveState();
+            renderAll();
+            msg.textContent = 'Imported "' + file.name + '" successfully.';
+            msg.style.color = 'var(--success-text)';
+          } catch (err) {
+            msg.textContent = err.message || 'Could not parse JSON preset.';
+            msg.style.color = 'var(--danger-text)';
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('resetModeBtn').addEventListener('click', function () {
+        var fresh = defaultStateFromMode(state.activeMode);
+        fresh.theme = state.theme;
+        state = fresh;
+        saveState();
+        renderAll();
+        var msg = document.getElementById('presetStatusMsg');
+        msg.textContent = 'Reset current mode back to starter defaults.';
+        msg.style.color = 'var(--accent-highlight)';
+      });
+
+      // Ko-fi Unlock Modal
+      document.getElementById('openUnlockBtn').addEventListener('click', function () { openUnlockModal(''); });
+      document.getElementById('openModalFromPresetsBtn').addEventListener('click', function () { openUnlockModal(''); });
+      document.getElementById('closeUnlockModalBtn').addEventListener('click', closeUnlockModal);
+      document.getElementById('unlockModal').addEventListener('click', function (e) {
+        if (e.target.id === 'unlockModal') closeUnlockModal();
+      });
+
+      document.getElementById('unlockForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var code = document.getElementById('unlockCodeInput').value.trim().toUpperCase();
+        var fb = document.getElementById('unlockFeedback');
+        if (code === 'HANDLEVAULT-PRO') {
+          if (licenseLevel !== 'business') saveLicense('pro');
+          fb.textContent = 'Starter Pro unlocked! Pro themes, presets, and playbooks are now active.';
+          fb.style.color = 'var(--success-text)';
+          renderAll();
+        } else if (code === 'VAULT33-BIZ') {
+          saveLicense('business');
+          fb.textContent = 'Business Tier unlocked! All themes, presets, and full 33x playbooks are now active.';
+          fb.style.color = 'var(--success-text)';
+          renderAll();
+        } else {
+          fb.textContent = 'Unrecognized unlock code. Check your Ko-fi receipt (HANDLEVAULT-PRO or VAULT33-BIZ).';
+          fb.style.color = 'var(--danger-text)';
+        }
+      });
+
+      document.getElementById('resetLicenseBtn').addEventListener('click', function () {
+        saveLicense('free');
+        var curTheme = THEMES.find(function (t) { return t.id === state.theme; });
+        if (curTheme && curTheme.tier !== 'free') state.theme = 'atelier';
+        var curMode = MODES.find(function (m) { return m.id === state.activeMode; });
+        if (curMode && curMode.access !== 'free') state = defaultStateFromMode('video');
+        saveState();
+        renderAll();
+        var fb = document.getElementById('unlockFeedback');
+        fb.textContent = 'License reset to Free Tier for testing.';
+        fb.style.color = 'var(--text-secondary)';
+      });
+
+      // Ensure stored theme is accessible on boot
+      var bootTheme = THEMES.find(function (t) { return t.id === state.theme; });
+      if (!bootTheme || !hasAccess(bootTheme.tier)) {
+        state.theme = 'atelier';
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
