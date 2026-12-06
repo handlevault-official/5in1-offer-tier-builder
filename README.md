@@ -27,7 +27,7 @@ Stop undercharging or losing leads because your pricing feels confusing. Build s
 ## 🔓 Free & Ko-fi (`handlevaultofficial`) Access
 
 - **Free Tier:** Full 3-tier client package builder, 5 starter modes, global page themes, live multi-format outputs, and core copy/export tools ready to use right away.
-- **Starter Pro ($19) & Business ($59) Tiers:** Optional tool unlocks via [**Ko-fi (`handlevaultofficial`)**](https://ko-fi.com/handlevaultofficial) (`HANDLEVAULT-PRO` and `VAULT33-BIZ`) for extra themes/presets, full 33x playbooks & custom feature blocks, and commercial/agency rate-card workflows.
+- **Starter Pro ($19), Business ($59) & VIP Partner ($99) Tiers:** Optional tool unlocks via [**Ko-fi (`handlevaultofficial`)**](https://ko-fi.com/handlevaultofficial) for extra themes/presets, full 33x playbooks & custom feature blocks, and commercial/agency rate-card workflows.
 
 ---
 

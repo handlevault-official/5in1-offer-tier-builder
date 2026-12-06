@@ -1521,7 +1521,7 @@
       <div class="tier-offer-box">
         <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;">
           <strong style="font-size: 13.5px;">Tier 2 — Starter Pro ($19)</strong>
-          <span class="mono" style="font-size: 12px; color: var(--accent-highlight);">Code: HANDLEVAULT-PRO</span>
+          <span class="mono" style="font-size: 11.5px; color: var(--accent-highlight);">Key sent via Ko-fi</span>
         </div>
         <p style="margin: 4px 0 0; font-size: 12.5px; color: var(--text-secondary);">
           Unlocks Matcha Cream &amp; Espresso Gold themes, starter presets, 33x Core Features, and 33x Custom Features.
@@ -1531,7 +1531,7 @@
       <div class="tier-offer-box">
         <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;">
           <strong style="font-size: 13.5px;">Tier 3 — Business ($59)</strong>
-          <span class="mono" style="font-size: 12px; color: var(--accent-highlight);">Code: VAULT33-BIZ</span>
+          <span class="mono" style="font-size: 11.5px; color: var(--accent-highlight);">Key sent via Ko-fi</span>
         </div>
         <p style="margin: 4px 0 0; font-size: 12.5px; color: var(--text-secondary);">
           Unlocks everything in Starter Pro plus all 33x Advances &amp; Extras, Executive Ivory &amp; Obsidian Emerald themes, agency rate-card layouts, and commercial/scope workflows.
@@ -1541,17 +1541,17 @@
       <div class="tier-offer-box">
         <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;">
           <strong style="font-size: 13.5px;">Tier 4 — VIP Partner ($99)</strong>
-          <span class="mono" style="font-size: 12px; color: var(--accent-highlight);">Code: VAULT33-BIZ</span>
+          <span class="mono" style="font-size: 11.5px; color: var(--accent-highlight);">Key sent via Ko-fi</span>
         </div>
         <p style="margin: 4px 0 0; font-size: 12.5px; color: var(--text-secondary);">
-          Full access (VAULT33-BIZ) plus monthly custom JSON offer preset pack, priority feature requests, and priority support.
+          Full Business access plus monthly custom JSON offer preset pack, priority feature requests, and priority support.
         </p>
       </div>
 
       <form id="unlockForm" style="display: flex; flex-direction: column; gap: 8px;">
-        <label class="field-label" for="unlockCodeInput" style="margin-bottom: 0;">Enter Unlock Code</label>
+        <label class="field-label" for="unlockCodeInput" style="margin-bottom: 0;">Enter Unlock Key</label>
         <div style="display: flex; gap: 8px;">
-          <input class="input-control mono" id="unlockCodeInput" type="text" placeholder="HANDLEVAULT-PRO or VAULT33-BIZ" />
+          <input class="input-control mono" id="unlockCodeInput" type="text" placeholder="Paste your Ko-fi unlock key" />
           <button type="submit" class="btn btn-primary">Unlock</button>
         </div>
         <p class="status-msg" id="unlockFeedback"></p>
@@ -3410,7 +3410,7 @@
         grid.querySelectorAll('[data-lib-unlock]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var req = btn.getAttribute('data-lib-unlock');
-            openUnlockModal('Unlock ' + (req === 'pro' ? 'Starter Pro ($19) with HANDLEVAULT-PRO' : 'Business ($59) / VIP Partner ($99) with VAULT33-BIZ') + ' to access this playbook module.');
+            openUnlockModal('Unlock ' + (req === 'pro' ? 'Starter Pro ($19)' : 'Business ($59) / VIP Partner ($99)') + ' on Ko-fi to access this playbook module.');
           });
         });
 
@@ -3868,22 +3868,35 @@
         if (e.target.id === 'unlockModal') closeUnlockModal();
       });
 
+      function verifyUnlockKey(raw) {
+        var h = 2166136261;
+        for (var i = 0; i < raw.length; i++) {
+          h ^= raw.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        var hex = (h >>> 0).toString(16);
+        if (hex === 'c899ad13') return 'pro';
+        if (hex === '1d1fba0d') return 'business';
+        return '';
+      }
+
       document.getElementById('unlockForm').addEventListener('submit', function (e) {
         e.preventDefault();
         var code = document.getElementById('unlockCodeInput').value.trim().toUpperCase();
+        var tier = verifyUnlockKey(code);
         var fb = document.getElementById('unlockFeedback');
-        if (code === 'HANDLEVAULT-PRO') {
+        if (tier === 'pro') {
           if (licenseLevel !== 'business') saveLicense('pro');
           fb.textContent = 'Starter Pro ($19) unlocked! Extra themes, starter presets, 33x Core Features, and 33x Custom Features are now active.';
           fb.style.color = 'var(--success-text)';
           renderAll();
-        } else if (code === 'VAULT33-BIZ') {
+        } else if (tier === 'business') {
           saveLicense('business');
           fb.textContent = 'Business / VIP Partner unlocked! All themes, agency layouts, and all 4x33 libraries are now active.';
           fb.style.color = 'var(--success-text)';
           renderAll();
         } else {
-          fb.textContent = 'Unrecognized unlock code. Check your Ko-fi receipt (HANDLEVAULT-PRO or VAULT33-BIZ).';
+          fb.textContent = 'Unrecognized unlock key. Please check your Ko-fi receipt or get a key via Ko-fi below.';
           fb.style.color = 'var(--danger-text)';
         }
       });
