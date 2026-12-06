@@ -33,7 +33,7 @@ Stop undercharging or losing leads because your pricing feels confusing. Build s
 
 ## 🚀 How to Use
 
-1. Open the [**5-in-1 Offer Tier & Package Builder**](https://handlevault-official.github.io/offer-tier-package-builder/).
+1. Open the [**5-in-1 Offer Tier & Package Builder**](https://handlevault-official.github.io/5in1-offer-tier-package-builder/).
 2. Pick one of the **5 starter modes** and choose your studio theme.
 3. Customize your 3 tiers (Starter, Growth, VIP), prices, deliverables, and add-ons.
 4. Switch between **Client Rate Card**, **Notion Table**, **Short DM Pitch**, or **Add-On Menu**.
@@ -49,6 +49,6 @@ This project belongs to **HandleVault** (`handlevaultofficial`). Free features a
 
 <div align="center">
 
-Built by **HandleVault** · [**Launch Live App**](https://handlevault-official.github.io/offer-tier-package-builder/)
+Built by **HandleVault** · [**Launch Live App**](https://handlevault-official.github.io/5in1-offer-tier-package-builder/)
 
 </div>
