@@ -1156,15 +1156,17 @@
 
     .modal-card {
       width: 100%;
-      max-width: 540px;
+      max-width: 600px;
+      max-height: 92vh;
+      overflow-y: auto;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-lg);
-      padding: 24px;
+      padding: 22px 24px;
       box-shadow: var(--shadow-lg);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
     }
 
     .tier-offer-box {
@@ -1392,7 +1394,7 @@
 
         <form class="addon-form" id="addonForm">
           <input class="input-control" id="newAddonTitle" type="text" placeholder="Add-on name (e.g. 24h Rush Delivery)" />
-          <input class="input-control mono" id="newAddonPrice" type="number" min="0" step="10" value="150" placeholder="Price" />
+          <input class="input-control mono" id="newAddonPrice" type="number" min="0" step="5" value="49" placeholder="Price" />
           <input class="input-control" id="newAddonUnit" type="text" value="flat fee" placeholder="Unit (e.g. per video)" />
           <input class="input-control" id="newAddonDesc" type="text" placeholder="Client-facing scope note" />
           <button type="submit" class="btn btn-primary">+ Add Item</button>
@@ -1456,7 +1458,7 @@
         <div class="panel-header">
           <div>
             <h2 class="panel-title">Global Page Themes</h2>
-            <p class="panel-sub">Free base themes plus Starter Pro ($4) and Business ($12) studio themes.</p>
+            <p class="panel-sub">Free base themes plus Starter Pro ($19) and Business ($59) / VIP Partner ($99) studio themes.</p>
           </div>
         </div>
         <div class="themes-grid" id="themesGrid"></div>
@@ -1487,46 +1489,66 @@
     <div class="footer-inner">
       <span>HandleVault (handlevaultofficial) · 5-in-1 Offer Tier &amp; Package Builder</span>
       <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-        <a href="https://handlevault-official.github.io/offer-tier-package-builder/" target="_blank" rel="noopener noreferrer">Live Studio</a>
+        <a href="https://handlevault-official.github.io/5in1-offer-tier-builder/" target="_blank" rel="noopener noreferrer">Live Studio</a>
         <a href="https://ko-fi.com/handlevaultofficial" target="_blank" rel="noopener noreferrer">Ko-fi Upgrades</a>
       </div>
     </div>
   </footer>
 
-  <!-- Ko-fi Unlock Modal -->
+  <!-- Ko-fi Unlock Modal (4 Ko-fi Tiers) -->
   <div class="modal-backdrop" id="unlockModal" role="dialog" aria-modal="true" aria-labelledby="unlockModalTitle" hidden>
     <div class="modal-card">
       <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
         <div>
-          <h2 id="unlockModalTitle" style="margin: 0; font-size: 18px; font-weight: 700;">Unlock HandleVault Pro &amp; Business</h2>
+          <h2 id="unlockModalTitle" style="margin: 0; font-size: 18px; font-weight: 700;">Unlock HandleVault Ko-fi Tiers</h2>
           <p style="margin: 4px 0 0; font-size: 13px; color: var(--text-secondary);">
-            Support HandleVault on Ko-fi to unlock extra themes, presets, and the complete 33x playbooks.
+            Support HandleVault on Ko-fi (handlevaultofficial) to unlock studio themes, commercial presets, and all 4&times;33 libraries.
           </p>
         </div>
         <button type="button" class="btn btn-sm" id="closeUnlockModalBtn" aria-label="Close modal">Close</button>
       </div>
 
       <div class="tier-offer-box">
-        <div style="display: flex; justify-content: space-between; align-items: baseline;">
-          <strong style="font-size: 13.5px;">Tier 1 — Starter Pro ($4)</strong>
-          <span class="mono" style="font-size: 12px; color: var(--accent-highlight);">Code: HANDLEVAULT-PRO</span>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;">
+          <strong style="font-size: 13.5px;">Tier 1 — Supporter ($4)</strong>
+          <span class="mono" style="font-size: 11.5px; color: var(--text-muted);">No key needed</span>
         </div>
         <p style="margin: 4px 0 0; font-size: 12.5px; color: var(--text-secondary);">
-          Unlocks Matcha Cream &amp; Espresso Gold themes, the Agency White-Label preset, and Pro objection/upsell modules.
+          Studio support + early previews + free 5-in-1 starter modes, 3 base themes, and preview library items.
         </p>
       </div>
 
       <div class="tier-offer-box">
-        <div style="display: flex; justify-content: space-between; align-items: baseline;">
-          <strong style="font-size: 13.5px;">Tier 2 — Business ($12)</strong>
-          <span class="mono" style="font-size: 12px; color: var(--accent-highlight);">Code: VAULT33-BIZ</span>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;">
+          <strong style="font-size: 13.5px;">Tier 2 — Starter Pro ($19)</strong>
+          <span class="mono" style="font-size: 12px; color: var(--accent-highlight);">Code: HANDLEVAULT-PRO</span>
         </div>
         <p style="margin: 4px 0 0; font-size: 12.5px; color: var(--text-secondary);">
-          Unlocks everything in Starter Pro plus Executive Ivory &amp; Obsidian Emerald themes, B2B SaaS Advisory preset, and all 33x partnership &amp; commercial playbooks.
+          Unlocks Matcha Cream &amp; Espresso Gold themes, starter presets, 33x Core Features, and 33x Custom Features.
         </p>
       </div>
 
-      <form id="unlockForm" style="display: flex; flex-direction: column; gap: 10px;">
+      <div class="tier-offer-box">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;">
+          <strong style="font-size: 13.5px;">Tier 3 — Business ($59)</strong>
+          <span class="mono" style="font-size: 12px; color: var(--accent-highlight);">Code: VAULT33-BIZ</span>
+        </div>
+        <p style="margin: 4px 0 0; font-size: 12.5px; color: var(--text-secondary);">
+          Unlocks everything in Starter Pro plus all 33x Advances &amp; Extras, Executive Ivory &amp; Obsidian Emerald themes, agency rate-card layouts, and commercial/scope workflows.
+        </p>
+      </div>
+
+      <div class="tier-offer-box">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;">
+          <strong style="font-size: 13.5px;">Tier 4 — VIP Partner ($99)</strong>
+          <span class="mono" style="font-size: 12px; color: var(--accent-highlight);">Code: VAULT33-BIZ</span>
+        </div>
+        <p style="margin: 4px 0 0; font-size: 12.5px; color: var(--text-secondary);">
+          Full access (VAULT33-BIZ) plus monthly custom JSON offer preset pack, priority feature requests, and priority support.
+        </p>
+      </div>
+
+      <form id="unlockForm" style="display: flex; flex-direction: column; gap: 8px;">
         <label class="field-label" for="unlockCodeInput" style="margin-bottom: 0;">Enter Unlock Code</label>
         <div style="display: flex; gap: 8px;">
           <input class="input-control mono" id="unlockCodeInput" type="text" placeholder="HANDLEVAULT-PRO or VAULT33-BIZ" />
@@ -1583,14 +1605,14 @@
             {
               id: 'starter',
               name: 'Starter',
-              price: 450,
+              price: 99,
               cadence: 'monthly',
               turnaround: '72h per batch',
               revisions: '1 revision round',
               recommended: false,
               audience: 'For creators testing weekly short-form consistency',
               deliverables: [
-                '4 vertical short-form edits (up to 60s each)',
+                '2 vertical short-form edits (up to 60s each)',
                 'Tight jump cuts, pacing, and burned-in captions',
                 'Royalty-free music bed & light SFX',
                 '1080x1920 MP4 export ready to post'
@@ -1600,15 +1622,15 @@
             {
               id: 'growth',
               name: 'Growth',
-              price: 1150,
+              price: 349,
               cadence: 'monthly',
               turnaround: '48h per batch',
               revisions: '2 revision rounds',
               recommended: true,
               audience: 'For active channels scaling retention and reach',
               deliverables: [
-                '12 vertical short-form edits (up to 90s each)',
-                '2 alternate hook variations on top 4 clips',
+                '8 vertical short-form edits (up to 90s each)',
+                '2 alternate hook variations on top 2 clips',
                 'Custom brand subtitle kit + b-roll overlays',
                 'Audio sweetening & color grade pass',
                 'Frame.io timestamp review link'
@@ -1618,14 +1640,14 @@
             {
               id: 'vip',
               name: 'VIP',
-              price: 2400,
+              price: 799,
               cadence: 'monthly',
               turnaround: '24h priority queue',
               revisions: '3 revision rounds',
               recommended: false,
               audience: 'For founders & media brands wanting full post-production',
               deliverables: [
-                '20 short-form edits + 2 long-form YouTube edits',
+                '16 short-form edits + 1 long-form YouTube edit',
                 'Custom animated lower thirds & retention graphics',
                 '4 A/B thumbnail concepts per month',
                 'Dedicated Slack channel + weekly content sync',
@@ -1635,10 +1657,10 @@
             }
           ],
           addOns: [
-            { id: 'v1', title: '24h Express Turnaround', price: 120, unit: 'per video', desc: 'Priority next-day delivery slot.', enabled: true },
-            { id: 'v2', title: 'A/B Thumbnail Pack', price: 95, unit: 'per pair', desc: 'Two clickable thumbnail variations.', enabled: true },
-            { id: 'v3', title: 'Master Project Files', price: 250, unit: 'per month', desc: 'Premiere or Resolve packaged timeline.', enabled: true },
-            { id: 'v4', title: 'Podcast-to-Clips Sprint', price: 320, unit: 'per episode', desc: '5 vertical clips cut from 1 long episode.', enabled: false }
+            { id: 'v1', title: '24h Express Turnaround', price: 39, unit: 'per video', desc: 'Priority next-day delivery slot.', enabled: true },
+            { id: 'v2', title: 'A/B Thumbnail Pack', price: 45, unit: 'per pair', desc: 'Two clickable thumbnail variations.', enabled: true },
+            { id: 'v3', title: 'Master Project Files', price: 95, unit: 'per month', desc: 'Premiere or Resolve packaged timeline.', enabled: true },
+            { id: 'v4', title: 'Podcast-to-Clips Sprint', price: 149, unit: 'per episode', desc: '5 vertical clips cut from 1 long episode.', enabled: false }
           ]
         },
         {
@@ -1650,7 +1672,7 @@
             {
               id: 'starter',
               name: 'Starter',
-              price: 650,
+              price: 99,
               cadence: 'one-time',
               turnaround: '5 business days',
               revisions: '2 revision rounds',
@@ -1667,16 +1689,16 @@
             {
               id: 'growth',
               name: 'Growth',
-              price: 1650,
+              price: 329,
               cadence: 'one-time',
-              turnaround: '10 business days',
+              turnaround: '7 business days',
               revisions: '3 revision rounds',
               recommended: true,
               audience: 'For growing brands standardizing every customer touchpoint',
               deliverables: [
                 '2 distinct brand directions at concept review',
                 'Full logo suite (primary, stacked, submark)',
-                '20-page Brand Guidelines PDF + Figma kit',
+                '12-page Brand Guidelines PDF + Figma kit',
                 '6 editable social templates & email signature'
               ],
               exclusions: 'Brand naming research, paid font license fees'
@@ -1684,9 +1706,9 @@
             {
               id: 'vip',
               name: 'VIP',
-              price: 3400,
+              price: 849,
               cadence: 'one-time',
-              turnaround: '3 weeks',
+              turnaround: '14 business days',
               revisions: '4 revision rounds',
               recommended: false,
               audience: 'For funded teams preparing a flagship rebrand & deck',
@@ -1694,16 +1716,16 @@
                 'Brand positioning workshop + visual audit',
                 '3 concept directions with real-world mockups',
                 'Custom icon set + brand pattern library',
-                '12-slide investor or sales pitch deck template',
-                '15 launch social assets + 2h team handoff call'
+                '10-slide investor or sales pitch deck template',
+                '12 launch social assets + 1h team handoff call'
               ],
               exclusions: '3D product renders, physical print production fees'
             }
           ],
           addOns: [
-            { id: 'd1', title: '10-Slide Sales Deck', price: 480, unit: 'flat fee', desc: 'Branded slide system in Figma or Pitch.', enabled: true },
-            { id: 'd2', title: 'Extra 10 Social Templates', price: 220, unit: 'flat fee', desc: 'Reusable Canva or Figma carousel kit.', enabled: true },
-            { id: 'd3', title: 'Print Packaging Pre-Press', price: 350, unit: 'per SKU', desc: 'CMYK dieline & bleed-ready files.', enabled: false }
+            { id: 'd1', title: '10-Slide Sales Deck', price: 199, unit: 'flat fee', desc: 'Branded slide system in Figma or Pitch.', enabled: true },
+            { id: 'd2', title: 'Extra 10 Social Templates', price: 79, unit: 'flat fee', desc: 'Reusable Canva or Figma carousel kit.', enabled: true },
+            { id: 'd3', title: 'Print Packaging Pre-Press', price: 149, unit: 'per SKU', desc: 'CMYK dieline & bleed-ready files.', enabled: false }
           ]
         },
         {
@@ -1715,14 +1737,14 @@
             {
               id: 'starter',
               name: 'Starter',
-              price: 600,
+              price: 99,
               cadence: 'monthly',
               turnaround: 'Weekly batching',
               revisions: '1 calendar pass/mo',
               recommended: false,
               audience: 'For solo founders keeping one primary channel consistent',
               deliverables: [
-                '12 scheduled posts per month (1 platform)',
+                '8 scheduled posts per month (1 platform)',
                 'Caption copywriting + keyword/hashtag formatting',
                 'Monthly Notion content calendar for approval',
                 'End-of-month reach & engagement snapshot'
@@ -1732,15 +1754,15 @@
             {
               id: 'growth',
               name: 'Growth',
-              price: 1350,
+              price: 299,
               cadence: 'monthly',
               turnaround: '48h scheduling',
               revisions: '2 calendar passes/mo',
               recommended: true,
               audience: 'For service businesses building steady inbound leads',
               deliverables: [
-                '20 posts/mo across 2 platforms (e.g. IG + LinkedIn)',
-                '8 custom carousel or static graphics designed',
+                '16 posts/mo across 2 platforms (e.g. IG + LinkedIn)',
+                '6 custom carousel or static graphics designed',
                 'Weekday comment & inbox triage (15 min/day)',
                 'Bi-weekly 20-min analytics & content sync'
               ],
@@ -1749,14 +1771,14 @@
             {
               id: 'vip',
               name: 'VIP',
-              price: 2600,
+              price: 799,
               cadence: 'monthly',
               turnaround: 'Same-day comms',
               revisions: 'Priority async edits',
               recommended: false,
               audience: 'For busy executives wanting full channel & ops ownership',
               deliverables: [
-                'Daily posting (28–30 assets/mo) across 3 platforms',
+                'Daily posting (28 assets/mo) across 3 platforms',
                 'Full inbox, DM routing & calendar booking support',
                 '2 newsletter issues repurposed per month',
                 'Weekly Monday competitor & trend briefing'
@@ -1765,9 +1787,9 @@
             }
           ],
           addOns: [
-            { id: 's1', title: 'Extra Cross-Post Platform', price: 250, unit: 'per month', desc: 'Reformat & schedule for X, Threads, or Pinterest.', enabled: true },
-            { id: 's2', title: 'Profile & Link-in-Bio Audit', price: 190, unit: 'one-time', desc: 'Bio rewrite, CTA flow, and pinned post refresh.', enabled: true },
-            { id: 's3', title: 'Weekly Newsletter Drafting', price: 380, unit: 'per month', desc: '4 formatted email issues from top posts.', enabled: false }
+            { id: 's1', title: 'Extra Cross-Post Platform', price: 79, unit: 'per month', desc: 'Reformat & schedule for X, Threads, or Pinterest.', enabled: true },
+            { id: 's2', title: 'Profile & Link-in-Bio Audit', price: 59, unit: 'one-time', desc: 'Bio rewrite, CTA flow, and pinned post refresh.', enabled: true },
+            { id: 's3', title: 'Weekly Newsletter Drafting', price: 149, unit: 'per month', desc: '4 formatted email issues from top posts.', enabled: false }
           ]
         },
         {
@@ -1779,9 +1801,9 @@
             {
               id: 'starter',
               name: 'Starter',
-              price: 950,
+              price: 149,
               cadence: 'one-time',
-              turnaround: '5 business days',
+              turnaround: '4 business days',
               revisions: '2 build rounds',
               recommended: false,
               audience: 'For creators & consultants needing a high-converting 1-pager',
@@ -1796,14 +1818,14 @@
             {
               id: 'growth',
               name: 'Growth',
-              price: 2200,
+              price: 449,
               cadence: 'one-time',
-              turnaround: '10 business days',
+              turnaround: '7 business days',
               revisions: '3 build rounds',
               recommended: true,
               audience: 'For service brands scaling inbound calls and bookings',
               deliverables: [
-                'Up to 5 custom pages (Home, Services, Work, About, Book)',
+                'Up to 4 custom pages (Home, Services, Work, Book)',
                 'Calendly / CRM / email opt-in automation wiring',
                 'Conversion wireframe + headline polish pass',
                 'Speed optimization + analytics tracking setup',
@@ -1814,14 +1836,14 @@
             {
               id: 'vip',
               name: 'VIP',
-              price: 4500,
+              price: 999,
               cadence: 'one-time',
-              turnaround: '3 weeks',
+              turnaround: '14 business days',
               revisions: '4 build rounds',
               recommended: false,
               audience: 'For teams launching a flagship digital storefront or funnel',
               deliverables: [
-                'Up to 10 pages + CMS collection (Blog or Case Studies)',
+                'Up to 8 pages + CMS collection (Blog or Case Studies)',
                 'Full Figma UI system approved before build',
                 'Multi-step checkout or segmented lead quiz funnel',
                 'Automated welcome email + CRM lead tagging',
@@ -1831,9 +1853,9 @@
             }
           ],
           addOns: [
-            { id: 'w1', title: 'Conversion Copywriting Sprint', price: 450, unit: 'per 5 pages', desc: 'Full headlines, value props, and CTA copy.', enabled: true },
-            { id: 'w2', title: 'Monthly Care & Updates', price: 180, unit: 'per month', desc: 'Backups, uptime checks, and 2h/mo tweaks.', enabled: true },
-            { id: 'w3', title: 'Speed & Core Vitals Audit', price: 290, unit: 'flat fee', desc: 'Asset compression and script deferral.', enabled: false }
+            { id: 'w1', title: 'Conversion Copywriting Sprint', price: 149, unit: 'per 4 pages', desc: 'Full headlines, value props, and CTA copy.', enabled: true },
+            { id: 'w2', title: 'Monthly Care & Updates', price: 69, unit: 'per month', desc: 'Backups, uptime checks, and 2h/mo tweaks.', enabled: true },
+            { id: 'w3', title: 'Speed & Core Vitals Audit', price: 99, unit: 'flat fee', desc: 'Asset compression and script deferral.', enabled: false }
           ]
         },
         {
@@ -1845,14 +1867,14 @@
             {
               id: 'starter',
               name: 'Starter',
-              price: 500,
+              price: 99,
               cadence: 'one-time',
               turnaround: '3 business days',
               revisions: '1 follow-up Q&A',
               recommended: false,
               audience: 'For clients wanting a focused audit or diagnostic sprint',
               deliverables: [
-                '60-minute discovery & workflow diagnostic call',
+                '45-minute discovery & workflow diagnostic call',
                 'Written priority scorecard with top 5 fixes',
                 '30-day implementation checklist in Notion or PDF'
               ],
@@ -1861,15 +1883,15 @@
             {
               id: 'growth',
               name: 'Growth',
-              price: 1500,
+              price: 349,
               cadence: 'per-sprint',
-              turnaround: '2-week sprint',
+              turnaround: '7-day sprint',
               revisions: '2 refinement passes',
               recommended: true,
               audience: 'For clients ready to build with guided hands-on delivery',
               deliverables: [
                 'Done-with-you buildout for 1 core bottleneck',
-                'Two 45-minute working sessions',
+                'Two 30-minute working sessions',
                 'Custom SOP handbook + Loom video walkthroughs',
                 '14 days async support during rollout'
               ],
@@ -1878,7 +1900,7 @@
             {
               id: 'vip',
               name: 'VIP',
-              price: 3200,
+              price: 899,
               cadence: 'monthly',
               turnaround: 'Next-business-day SLA',
               revisions: 'Continuous iteration',
@@ -1894,8 +1916,8 @@
             }
           ],
           addOns: [
-            { id: 'c1', title: 'Half-Day Strategy Intensive', price: 650, unit: '4-hour block', desc: 'Live deep-dive session to map next 90 days.', enabled: true },
-            { id: 'c2', title: 'Team Training & SOP Kit', price: 300, unit: 'flat fee', desc: 'Step-by-step playbook for internal staff.', enabled: true }
+            { id: 'c1', title: 'Half-Day Strategy Intensive', price: 249, unit: '4-hour block', desc: 'Live deep-dive session to map next 90 days.', enabled: true },
+            { id: 'c2', title: 'Team Training & SOP Kit', price: 129, unit: 'flat fee', desc: 'Step-by-step playbook for internal staff.', enabled: true }
           ]
         },
         {
@@ -2028,10 +2050,10 @@
       --------------------------------------------------------------------- */
       var LIBRARY_GROUPS = [
         { id: 'all', label: 'All Libraries', count: 132 },
-        { id: 'core', label: 'Core Offer & Pricing', count: 33 },
-        { id: 'strategy', label: 'Strategy & Conversion', count: 33 },
-        { id: 'extras', label: 'Extras & Guardrails', count: 33 },
-        { id: 'custom', label: 'Custom Features', count: 33 }
+        { id: 'core', label: '33x Core Features', count: 33 },
+        { id: 'strategy', label: '33x Advances', count: 33 },
+        { id: 'extras', label: '33x Extras', count: 33 },
+        { id: 'custom', label: '33x Custom Features', count: 33 }
       ];
 
       // 1) 33x Core Offer & Pricing Features Library (33 distinct items)
@@ -2575,7 +2597,7 @@
       function applyTheme(themeId) {
         var found = THEMES.find(function (t) { return t.id === themeId; }) || THEMES[0];
         if (!hasAccess(found.tier)) {
-          openUnlockModal('This theme requires ' + (found.tier === 'pro' ? 'Starter Pro ($4)' : 'Business ($12)') + '.');
+          openUnlockModal('This theme requires ' + (found.tier === 'pro' ? 'Starter Pro ($19)' : 'Business ($59) / VIP Partner ($99)') + '.');
           renderThemeControls();
           return;
         }
@@ -2598,7 +2620,7 @@
           grid.innerHTML = THEMES.map(function (t) {
             var locked = !hasAccess(t.tier);
             var active = state.theme === t.id;
-            var tierLabel = t.tier === 'free' ? 'Free Theme' : (t.tier === 'pro' ? 'Starter Pro ($4)' : 'Business ($12)');
+            var tierLabel = t.tier === 'free' ? 'Free Theme' : (t.tier === 'pro' ? 'Starter Pro ($19)' : 'Business ($59)');
             return (
               '<button type="button" class="theme-card' + (active ? ' active' : '') + '" data-theme-pick="' + t.id + '">' +
                 '<div class="swatches">' +
@@ -2665,7 +2687,7 @@
             var m = MODES.find(function (x) { return x.id === id; });
             if (!m) return;
             if (!hasAccess(m.access)) {
-              openUnlockModal('Preset "' + m.label + '" requires ' + (m.access === 'pro' ? 'Starter Pro ($4)' : 'Business ($12)') + '.');
+              openUnlockModal('Preset "' + m.label + '" requires ' + (m.access === 'pro' ? 'Starter Pro ($19)' : 'Business ($59) / VIP Partner ($99)') + '.');
               return;
             }
             state.activeMode = m.id;
@@ -3154,6 +3176,13 @@
         return item.subcat === quickId;
       }
 
+      function getLibraryItemAccess(item) {
+        var num = Number(String(item.id).split('-')[1] || 99);
+        if (num <= 3) return 'free';
+        if (item.group === 'core' || item.group === 'custom') return 'pro';
+        return 'business';
+      }
+
       function renderLibrary() {
         var groupBar = document.getElementById('libGroupBar');
         groupBar.innerHTML = LIBRARY_GROUPS.map(function (g) {
@@ -3175,13 +3204,13 @@
             'all': 'All (132)',
             'priced-addons': 'Priced Add-Ons',
             'turnaround-revisions': 'Turnaround & Revisions',
-            'sales-objections': 'Strategy & Objections',
+            'sales-objections': 'Advances & Objections',
             'scope-handover': 'Scope & Handover',
             'desk-notes': 'Mochi & Sesame Tips',
             'customizable': 'Inline Customizable'
           },
           core: {
-            'all': 'All Core (33)',
+            'all': 'All Core Features (33)',
             'deliverables': 'Deliverables (6)',
             'turnaround': 'Turnaround (5)',
             'revisions': 'Revision Caps (5)',
@@ -3191,7 +3220,7 @@
             'summaries': 'Summary Lines (4)'
           },
           strategy: {
-            'all': 'All Strategy (33)',
+            'all': 'All Advances (33)',
             'anchoring': 'Price Anchoring (6)',
             'middle-tier': 'Middle-Tier Framing (6)',
             'urgency': 'Urgency & Scarcity (5)',
@@ -3209,7 +3238,7 @@
             'desk-tips': 'Mochi & Sesame Tips (6)'
           },
           custom: {
-            'all': 'All Custom (33)',
+            'all': 'All Custom Features (33)',
             'modular-addons': 'Modular Add-Ons (7)',
             'niche-deliverables': 'Niche Deliverables (7)',
             'custom-turnaround': 'Custom Turnaround (6)',
@@ -3254,10 +3283,10 @@
         }
 
         var groupLabels = {
-          core: 'Core Offer',
-          strategy: 'Strategy Play',
-          extras: 'Extras & Guardrails',
-          custom: 'Custom Feature'
+          core: '33x Core Features',
+          strategy: '33x Advances',
+          extras: '33x Extras',
+          custom: '33x Custom Features'
         };
         var subLabels = {
           'deliverables': 'Deliverable',
@@ -3287,74 +3316,84 @@
         };
 
         grid.innerHTML = items.map(function (item) {
+          var reqAccess = getLibraryItemAccess(item);
+          var unlocked = hasAccess(reqAccess);
+          var accessTag = reqAccess === 'free' ? 'Free Preview' : (reqAccess === 'pro' ? 'Starter Pro ($19)' : 'Business ($59)');
           var res = getLibraryItemResolved(item);
           var bodyHtml = '';
-          var actionButtons = '<button type="button" class="btn btn-sm" data-lib-copy="' + item.id + '">Copy</button>';
+          var actionButtons = '';
           var rightButtons = '';
 
-          if (item.group === 'custom') {
-            bodyHtml =
-              '<div class="custom-edit-box">' +
-                '<div class="custom-edit-label">' +
-                  '<span>Customize Before Inserting</span>' +
-                  (res.modified ? '<button type="button" class="btn btn-sm" style="padding:2px 7px;font-size:11px;" data-custom-reset="' + item.id + '">Reset</button>' : '') +
-                '</div>' +
-                '<textarea class="custom-edit-textarea" data-custom-text="' + item.id + '">' + escapeHtml(res.text) + '</textarea>' +
-                (item.price !== undefined
-                  ? '<div class="custom-price-row">' +
-                      '<input class="input-control mono" type="number" min="0" step="5" data-custom-price="' + item.id + '" value="' + Number(res.price || 0) + '" aria-label="Custom price" />' +
-                      '<input class="input-control" type="text" data-custom-unit="' + item.id + '" value="' + escapeHtml(res.unit || '') + '" placeholder="unit" aria-label="Custom unit" />' +
-                    '</div>'
-                  : '') +
-              '</div>';
-
-            rightButtons = state.tiers.map(function (t, tIdx) {
-              return '<button type="button" class="btn btn-sm" data-lib-insert-tier="' + item.id + ':' + tIdx + '">+ ' + escapeHtml(t.name) + '</button>';
-            }).join('');
-            if (item.price !== undefined) {
-              rightButtons += '<button type="button" class="btn btn-sm btn-primary" data-lib-add-upsell="' + item.id + '">+ Add-On Menu</button>';
-            }
+          if (!unlocked) {
+            bodyHtml = '<p class="lib-script" style="color:var(--text-muted);">Locked module. Unlock ' + escapeHtml(accessTag) + ' on Ko-fi (handlevaultofficial) to view, customize, copy, and insert straight into your client tiers.</p>';
+            actionButtons = '<button type="button" class="btn btn-sm btn-accent" data-lib-unlock="' + reqAccess + '">Unlock with ' + escapeHtml(accessTag) + '</button>';
           } else {
-            bodyHtml = '<p class="lib-script">' + escapeHtml(res.text) + '</p>';
+            actionButtons = '<button type="button" class="btn btn-sm" data-lib-copy="' + item.id + '">Copy</button>';
 
-            if (item.group === 'core') {
-              if (item.applyTurnaround) {
-                rightButtons = state.tiers.map(function (t, tIdx) {
-                  return '<button type="button" class="btn btn-sm" data-lib-set-turnaround="' + item.id + ':' + tIdx + '">Set ' + escapeHtml(t.name) + '</button>';
-                }).join('');
-              } else if (item.applyRevisions) {
-                rightButtons = state.tiers.map(function (t, tIdx) {
-                  return '<button type="button" class="btn btn-sm" data-lib-set-revisions="' + item.id + ':' + tIdx + '">Set ' + escapeHtml(t.name) + '</button>';
-                }).join('');
-              } else {
-                rightButtons = state.tiers.map(function (t, tIdx) {
-                  return '<button type="button" class="btn btn-sm" data-lib-insert-tier="' + item.id + ':' + tIdx + '">+ ' + escapeHtml(t.name) + '</button>';
-                }).join('');
-              }
-            } else if (item.group === 'strategy') {
-              rightButtons = '<button type="button" class="btn btn-sm" data-lib-booking-note="' + item.id + '">+ Booking Note</button>' +
-                '<button type="button" class="btn btn-sm" data-lib-insert-tier="' + item.id + ':1">+ ' + escapeHtml(state.tiers[1].name) + '</button>';
+            if (item.group === 'custom') {
+              bodyHtml =
+                '<div class="custom-edit-box">' +
+                  '<div class="custom-edit-label">' +
+                    '<span>Customize Before Inserting</span>' +
+                    (res.modified ? '<button type="button" class="btn btn-sm" style="padding:2px 7px;font-size:11px;" data-custom-reset="' + item.id + '">Reset</button>' : '') +
+                  '</div>' +
+                  '<textarea class="custom-edit-textarea" data-custom-text="' + item.id + '">' + escapeHtml(res.text) + '</textarea>' +
+                  (item.price !== undefined
+                    ? '<div class="custom-price-row">' +
+                        '<input class="input-control mono" type="number" min="0" step="5" data-custom-price="' + item.id + '" value="' + Number(res.price || 0) + '" aria-label="Custom price" />' +
+                        '<input class="input-control" type="text" data-custom-unit="' + item.id + '" value="' + escapeHtml(res.unit || '') + '" placeholder="unit" aria-label="Custom unit" />' +
+                      '</div>'
+                    : '') +
+                '</div>';
+
+              rightButtons = state.tiers.map(function (t, tIdx) {
+                return '<button type="button" class="btn btn-sm" data-lib-insert-tier="' + item.id + ':' + tIdx + '">+ ' + escapeHtml(t.name) + '</button>';
+              }).join('');
               if (item.price !== undefined) {
                 rightButtons += '<button type="button" class="btn btn-sm btn-primary" data-lib-add-upsell="' + item.id + '">+ Add-On Menu</button>';
               }
-            } else if (item.group === 'extras') {
-              if (item.subcat === 'rush-fees' || item.subcat === 'extra-revisions') {
-                rightButtons = '<button type="button" class="btn btn-sm btn-primary" data-lib-add-upsell="' + item.id + '">+ Add-On Menu</button>';
-              } else if (item.subcat === 'boundaries' || item.subcat === 'handover') {
-                rightButtons = '<button type="button" class="btn btn-sm" data-lib-add-guard="' + item.id + '">+ All Boundaries</button>';
-              } else if (item.subcat === 'client-prep') {
-                rightButtons = '<button type="button" class="btn btn-sm" data-lib-booking-note="' + item.id + '">+ Booking Note</button>';
-              } else if (item.subcat === 'desk-tips') {
-                rightButtons = '<button type="button" class="btn btn-sm btn-accent" data-lib-desk-tip="' + item.id + '">Show in Desk Bar</button>';
+            } else {
+              bodyHtml = '<p class="lib-script">' + escapeHtml(res.text) + '</p>';
+
+              if (item.group === 'core') {
+                if (item.applyTurnaround) {
+                  rightButtons = state.tiers.map(function (t, tIdx) {
+                    return '<button type="button" class="btn btn-sm" data-lib-set-turnaround="' + item.id + ':' + tIdx + '">Set ' + escapeHtml(t.name) + '</button>';
+                  }).join('');
+                } else if (item.applyRevisions) {
+                  rightButtons = state.tiers.map(function (t, tIdx) {
+                    return '<button type="button" class="btn btn-sm" data-lib-set-revisions="' + item.id + ':' + tIdx + '">Set ' + escapeHtml(t.name) + '</button>';
+                  }).join('');
+                } else {
+                  rightButtons = state.tiers.map(function (t, tIdx) {
+                    return '<button type="button" class="btn btn-sm" data-lib-insert-tier="' + item.id + ':' + tIdx + '">+ ' + escapeHtml(t.name) + '</button>';
+                  }).join('');
+                }
+              } else if (item.group === 'strategy') {
+                rightButtons = '<button type="button" class="btn btn-sm" data-lib-booking-note="' + item.id + '">+ Booking Note</button>' +
+                  '<button type="button" class="btn btn-sm" data-lib-insert-tier="' + item.id + ':1">+ ' + escapeHtml(state.tiers[1].name) + '</button>';
+                if (item.price !== undefined) {
+                  rightButtons += '<button type="button" class="btn btn-sm btn-primary" data-lib-add-upsell="' + item.id + '">+ Add-On Menu</button>';
+                }
+              } else if (item.group === 'extras') {
+                if (item.subcat === 'rush-fees' || item.subcat === 'extra-revisions') {
+                  rightButtons = '<button type="button" class="btn btn-sm btn-primary" data-lib-add-upsell="' + item.id + '">+ Add-On Menu</button>';
+                } else if (item.subcat === 'boundaries' || item.subcat === 'handover') {
+                  rightButtons = '<button type="button" class="btn btn-sm" data-lib-add-guard="' + item.id + '">+ All Boundaries</button>';
+                } else if (item.subcat === 'client-prep') {
+                  rightButtons = '<button type="button" class="btn btn-sm" data-lib-booking-note="' + item.id + '">+ Booking Note</button>';
+                } else if (item.subcat === 'desk-tips') {
+                  rightButtons = '<button type="button" class="btn btn-sm btn-accent" data-lib-desk-tip="' + item.id + '">Show in Desk Bar</button>';
+                }
               }
             }
           }
 
           return (
-            '<article class="lib-card">' +
+            '<article class="lib-card' + (!unlocked ? ' locked' : '') + '">' +
               '<div>' +
                 '<div class="lib-meta">' +
-                  '<span>' + escapeHtml(groupLabels[item.group]) + ' · ' + escapeHtml(subLabels[item.subcat] || item.subcat) + '</span>' +
+                  '<span>' + escapeHtml(groupLabels[item.group]) + ' · ' + escapeHtml(subLabels[item.subcat] || item.subcat) + ' · ' + escapeHtml(accessTag) + '</span>' +
                   (res.price !== undefined ? '<span class="mono">' + escapeHtml(formatMoney(res.price)) + ' / ' + escapeHtml(res.unit || 'flat fee') + '</span>' : '') +
                 '</div>' +
                 '<h3 style="margin:6px 0 0;font-size:15px;">' + escapeHtml(item.title) + '</h3>' +
@@ -3362,11 +3401,18 @@
               '</div>' +
               '<div class="lib-actions">' +
                 actionButtons +
-                '<div style="display:flex;gap:6px;flex-wrap:wrap;">' + rightButtons + '</div>' +
+                (rightButtons ? '<div style="display:flex;gap:6px;flex-wrap:wrap;">' + rightButtons + '</div>' : '') +
               '</div>' +
             '</article>'
           );
         }).join('');
+
+        grid.querySelectorAll('[data-lib-unlock]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var req = btn.getAttribute('data-lib-unlock');
+            openUnlockModal('Unlock ' + (req === 'pro' ? 'Starter Pro ($19) with HANDLEVAULT-PRO' : 'Business ($59) / VIP Partner ($99) with VAULT33-BIZ') + ' to access this playbook module.');
+          });
+        });
 
         // Inline custom feature editor listeners
         grid.querySelectorAll('[data-custom-text]').forEach(function (el) {
@@ -3828,12 +3874,12 @@
         var fb = document.getElementById('unlockFeedback');
         if (code === 'HANDLEVAULT-PRO') {
           if (licenseLevel !== 'business') saveLicense('pro');
-          fb.textContent = 'Starter Pro unlocked! Pro themes, presets, and playbooks are now active.';
+          fb.textContent = 'Starter Pro ($19) unlocked! Extra themes, starter presets, 33x Core Features, and 33x Custom Features are now active.';
           fb.style.color = 'var(--success-text)';
           renderAll();
         } else if (code === 'VAULT33-BIZ') {
           saveLicense('business');
-          fb.textContent = 'Business Tier unlocked! All themes, presets, and full 33x playbooks are now active.';
+          fb.textContent = 'Business / VIP Partner unlocked! All themes, agency layouts, and all 4x33 libraries are now active.';
           fb.style.color = 'var(--success-text)';
           renderAll();
         } else {
