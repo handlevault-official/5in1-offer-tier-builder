@@ -6,7 +6,7 @@
 
 ### 👉 [**OPEN LIVE STUDIO →**](https://handlevault-official.github.io/5in1-offer-tier-package-builder/)
 
-`https://handlevault-official.github.io/offer-tier-package-builder/`
+`https://handlevault-official.github.io/5in1-offer-tier-package-builder/`
 
 </div>
 
