@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="atelier">
+<html lang="en" data-theme="cute-power" data-color-mode="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,6 +12,12 @@
   <meta
     property="og:description"
     content="Build structured 3-tier service packages once and export Client Rate Cards, Notion Markdown Tables, Short DM Pitches, and Add-On Menus."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap"
+    rel="stylesheet"
   />
   <style>
     /* =========================================================================
@@ -34,6 +40,9 @@
       --accent-contrast: #ffffff;
       --accent-highlight: #0284c7;
       --accent-soft: #e0f2fe;
+      --accent-on-primary: #ffffff;
+      --app-accent: #0284c7;
+      --app-accent-soft: #e0f2fe;
       --success-text: #15803d;
       --success-bg: #dcfce7;
       --warn-text: #b45309;
@@ -151,6 +160,308 @@
       --warn-text: #fbbf24;
       --warn-bg: rgba(251, 191, 36, 0.14);
       --danger-text: #f87171;
+    }
+
+    /* =========================================================================
+       Cute Red & Yellow-Green Power Theme (Default Active, Light + Dark)
+       ========================================================================= */
+    [data-theme="cute-power"] {
+      --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-display: "DM Serif Display", Georgia, serif;
+      --bg: #FFF0F3;
+      --bg-gradient: linear-gradient(160deg, #FFF0F3 0%, #FFF7F9 45%, #E9F8D2 100%);
+      --card: #FFFFFF;
+      --ink: #36131B;
+      --mut: #7A3B49;
+      --acc: #FF3B5C;
+      --soft: #FFE5EA;
+      --cute-border: #FFB8C6;
+      --green-start: #8AE62E;
+      --green-end: #68C215;
+      --green-border: #56A80E;
+      --green-text: #17290A;
+      --green-soft: #E7F8CE;
+      --green-glow: 0 3px 10px rgba(126, 211, 33, 0.28);
+      --app-accent: #E11D48;
+      --app-accent-soft: #FFE5EA;
+
+      --bg-canvas: #FFF0F3;
+      --bg-surface: var(--card);
+      --bg-subtle: var(--green-soft);
+      --border-hairline: var(--cute-border);
+      --border-strong: var(--acc);
+      --text-primary: var(--ink);
+      --text-secondary: var(--mut);
+      --text-muted: var(--mut);
+      --accent-primary: var(--green-end);
+      --accent-contrast: var(--green-text);
+      --accent-on-primary: var(--green-text);
+      --accent-highlight: var(--acc);
+      --accent-soft: var(--soft);
+      --success-text: #275A06;
+      --success-bg: #E7F8CE;
+      --warn-text: #9F1239;
+      --warn-bg: #FFE5EA;
+      --danger-text: #E11D48;
+      --radius-sm: 14px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 4px 14px rgba(255, 59, 92, 0.08);
+      --shadow-lg: 0 20px 44px rgba(54, 19, 27, 0.22);
+    }
+
+    [data-theme="cute-power"][data-color-mode="dark"] {
+      --bg: #1C0F13;
+      --bg-gradient: linear-gradient(165deg, #1C0F13 0%, #241218 65%, #1E2813 100%);
+      --card: #331B22;
+      --ink: #FCEEF1;
+      --mut: #D8A7B3;
+      --acc: #FF5C77;
+      --soft: rgba(255, 92, 119, 0.16);
+      --cute-border: #572B37;
+      --green-start: #9BE63B;
+      --green-end: #78C81E;
+      --green-border: #9BE63B;
+      --green-text: #142607;
+      --green-soft: rgba(155, 230, 59, 0.16);
+      --green-glow: 0 3px 10px rgba(126, 211, 33, 0.28);
+      --app-accent: #FF5C77;
+      --app-accent-soft: rgba(255, 92, 119, 0.18);
+
+      --bg-canvas: var(--bg);
+      --bg-surface: var(--card);
+      --bg-subtle: #28151B;
+      --border-hairline: var(--cute-border);
+      --border-strong: var(--acc);
+      --text-primary: var(--ink);
+      --text-secondary: var(--mut);
+      --text-muted: var(--mut);
+      --accent-primary: var(--green-start);
+      --accent-contrast: var(--green-text);
+      --accent-on-primary: var(--green-text);
+      --accent-highlight: var(--acc);
+      --accent-soft: var(--soft);
+      --success-text: #B8F268;
+      --success-bg: rgba(155, 230, 59, 0.16);
+      --warn-text: #FF8DA1;
+      --warn-bg: rgba(255, 92, 119, 0.16);
+      --danger-text: #FF758F;
+      --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 24px 52px rgba(0, 0, 0, 0.58);
+    }
+
+    [data-theme="cute-power"] body {
+      background-color: var(--bg);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--ink);
+    }
+
+    [data-theme="cute-power"] h1,
+    [data-theme="cute-power"] h2,
+    [data-theme="cute-power"] .brand-mark,
+    [data-theme="cute-power"] .panel-title,
+    [data-theme="cute-power"] .rate-price,
+    [data-theme="cute-power"] #unlockModalTitle {
+      font-family: var(--font-display);
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    [data-theme="cute-power"] .topbar {
+      background-color: var(--card);
+      border-bottom: 1.5px solid var(--cute-border);
+    }
+
+    [data-theme="cute-power"] .topbar-inner,
+    [data-theme="cute-power"] .container,
+    [data-theme="cute-power"] .footer-inner {
+      max-width: 520px;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    [data-theme="cute-power"] .topbar-inner {
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+
+    [data-theme="cute-power"] .brand-mark {
+      font-size: 20px;
+      color: var(--acc);
+    }
+
+    [data-theme="cute-power"] .topbar-actions {
+      width: 100%;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-start;
+    }
+
+    [data-theme="cute-power"] .nav-tabs {
+      order: 3;
+      width: 100%;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1.5px solid var(--cute-border);
+    }
+
+    [data-theme="cute-power"] .nav-tab {
+      border-radius: 99px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1.5px solid transparent;
+    }
+
+    [data-theme="cute-power"] .nav-tab.active::after {
+      display: none;
+    }
+
+    [data-theme="cute-power"] .btn,
+    [data-theme="cute-power"] .mode-btn,
+    [data-theme="cute-power"] .curr-btn,
+    [data-theme="cute-power"] .license-pill,
+    [data-theme="cute-power"] .buddy-btn,
+    [data-theme="cute-power"] .guardrail-state-btn,
+    [data-theme="cute-power"] .lib-group-btn,
+    [data-theme="cute-power"] .seg-btn,
+    [data-theme="cute-power"] .segmented,
+    [data-theme="cute-power"] .theme-select {
+      border-radius: 99px;
+    }
+
+    [data-theme="cute-power"] .btn,
+    [data-theme="cute-power"] .mode-btn,
+    [data-theme="cute-power"] .curr-btn,
+    [data-theme="cute-power"] .license-pill,
+    [data-theme="cute-power"] .buddy-btn,
+    [data-theme="cute-power"] .lib-group-btn,
+    [data-theme="cute-power"] .select-control,
+    [data-theme="cute-power"] .input-control,
+    [data-theme="cute-power"] .textarea-control {
+      border-width: 1.5px;
+      border-color: var(--cute-border);
+    }
+
+    [data-theme="cute-power"] .input-control,
+    [data-theme="cute-power"] .textarea-control,
+    [data-theme="cute-power"] .select-control:not(.theme-select) {
+      border-radius: 14px;
+      background-color: var(--bg);
+    }
+
+    [data-theme="cute-power"] .btn-primary,
+    [data-theme="cute-power"] .mode-btn.active,
+    [data-theme="cute-power"] .curr-btn.active,
+    [data-theme="cute-power"] .lib-group-btn.active,
+    [data-theme="cute-power"] .nav-tab.active,
+    [data-theme="cute-power"] .seg-btn.active {
+      background: linear-gradient(180deg, var(--green-start) 0%, var(--green-end) 100%);
+      border-color: var(--green-border);
+      color: var(--green-text);
+      box-shadow: var(--green-glow);
+    }
+
+    [data-theme="cute-power"] .btn-accent,
+    [data-theme="cute-power"] .buddy-btn.active {
+      background-color: var(--soft);
+      border-color: var(--acc);
+      color: var(--acc);
+    }
+
+    [data-theme="cute-power"] .hero-band {
+      border-bottom: 1.5px solid var(--cute-border);
+    }
+
+    [data-theme="cute-power"] .hero-kicker,
+    [data-theme="cute-power"] .anchor-item-price,
+    [data-theme="cute-power"] .lib-count-badge,
+    [data-theme="cute-power"] .footer a {
+      color: var(--acc);
+      font-weight: 700;
+    }
+
+    [data-theme="cute-power"] .panel,
+    [data-theme="cute-power"] .tier-card,
+    [data-theme="cute-power"] .rate-card-sheet,
+    [data-theme="cute-power"] .modal-card {
+      background-color: var(--card);
+      border: 1.5px solid var(--cute-border);
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    [data-theme="cute-power"] .companion-bar,
+    [data-theme="cute-power"] .jump-bar,
+    [data-theme="cute-power"] .lib-card,
+    [data-theme="cute-power"] .rate-tier-box,
+    [data-theme="cute-power"] .objection-card,
+    [data-theme="cute-power"] .theme-card,
+    [data-theme="cute-power"] .tier-offer-box {
+      background-color: var(--card);
+      border: 1.5px solid var(--cute-border);
+      border-radius: 18px;
+    }
+
+    [data-theme="cute-power"] .tier-card.recommended,
+    [data-theme="cute-power"] .rate-tier-box.recommended,
+    [data-theme="cute-power"] .theme-card.active {
+      border-color: var(--acc);
+      box-shadow: 0 6px 20px rgba(255, 59, 92, 0.14);
+    }
+
+    [data-theme="cute-power"] .companion-bar {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    [data-theme="cute-power"] .studio-grid,
+    [data-theme="cute-power"] .tiers-grid,
+    [data-theme="cute-power"] .rate-card-grid,
+    [data-theme="cute-power"] .objection-grid,
+    [data-theme="cute-power"] .lib-grid,
+    [data-theme="cute-power"] .themes-grid,
+    [data-theme="cute-power"] .addon-row,
+    [data-theme="cute-power"] .addon-form {
+      grid-template-columns: 1fr;
+    }
+
+    [data-theme="cute-power"] .studio-headline-field {
+      grid-column: span 1 !important;
+    }
+
+    [data-theme="cute-power"] .footer {
+      border-top: 1.5px solid var(--cute-border);
+    }
+
+    .app-accent-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 99px;
+      padding: 2px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background-color: var(--app-accent-soft);
+      color: var(--app-accent);
+      border: 1px solid var(--app-accent);
+      white-space: nowrap;
+    }
+
+    .kofi-tier-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .color-mode-btn {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 12px;
     }
 
     *, *::before, *::after {
@@ -1284,6 +1595,7 @@
       <div class="topbar-actions">
         <label for="globalThemeSelect" class="sr-only">Global Page Theme</label>
         <select id="globalThemeSelect" class="select-control theme-select" title="Switch Global Page Theme"></select>
+        <button type="button" id="colorModeToggleBtn" class="btn color-mode-btn" aria-pressed="false" title="Toggle Light or Dark mode">Dark Mode</button>
         <button type="button" id="openUnlockBtn" class="license-pill"></button>
         <button type="button" id="quickCopyBtn" class="btn btn-primary">Copy Output</button>
       </div>
@@ -1350,7 +1662,7 @@
             <label class="field-label" for="studioNameInput">Studio / Creator Name</label>
             <input class="input-control" id="studioNameInput" type="text" />
           </div>
-          <div style="grid-column: span 2;">
+          <div class="studio-headline-field" style="grid-column: span 2;">
             <label class="field-label" for="offerTitleInput">Offer / Rate Card Headline</label>
             <input class="input-control" id="offerTitleInput" type="text" />
           </div>
@@ -1458,11 +1770,13 @@
         <div class="panel-header">
           <div>
             <h2 class="panel-title">Global Page Themes</h2>
-            <p class="panel-sub">Free base themes plus Starter Pro ($19) and Business ($59) / VIP Partner ($99) studio themes.</p>
+            <p class="panel-sub">Switch anytime between Cute Red &amp; Yellow-Green Power (Light/Dark), free studio themes, and Ko-fi Pro/Business themes.</p>
           </div>
         </div>
         <div class="themes-grid" id="themesGrid"></div>
       </div>
+
+      <div class="panel" style="margin-bottom: 18px;" id="kofiPricingPanel"></div>
 
       <div class="panel">
         <div class="panel-header">
@@ -1510,41 +1824,41 @@
 
       <div class="tier-offer-box">
         <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;">
-          <strong style="font-size: 13.5px;">Tier 1 — Supporter ($4)</strong>
-          <span class="mono" style="font-size: 11.5px; color: var(--text-muted);">No key needed</span>
+          <strong style="font-size: 13.5px;">$4 Tier — Starter / Lite</strong>
+          <span class="app-accent-tag">Supporter</span>
         </div>
         <p style="margin: 4px 0 0; font-size: 12.5px; color: var(--text-secondary);">
-          Studio support + early previews + free 5-in-1 starter modes, 3 base themes, and preview library items.
+          Entry supporter tier with quick starter offer templates/presets and basic unlock access.
         </p>
       </div>
 
       <div class="tier-offer-box">
         <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;">
-          <strong style="font-size: 13.5px;">Tier 2 — Starter Pro ($19)</strong>
+          <strong style="font-size: 13.5px;">$19 Tier — Pro</strong>
           <span class="mono" style="font-size: 11.5px; color: var(--accent-highlight);">Key sent via Ko-fi</span>
         </div>
         <p style="margin: 4px 0 0; font-size: 12.5px; color: var(--text-secondary);">
-          Unlocks Matcha Cream &amp; Espresso Gold themes, starter presets, 33x Core Features, and 33x Custom Features.
+          Extra offer presets/themes (Matcha Cream &amp; Espresso Gold), expanded 33x Core &amp; 33x Custom blocks, and enhanced export options.
         </p>
       </div>
 
       <div class="tier-offer-box">
         <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;">
-          <strong style="font-size: 13.5px;">Tier 3 — Business ($59)</strong>
+          <strong style="font-size: 13.5px;">$59 Tier — Business</strong>
           <span class="mono" style="font-size: 11.5px; color: var(--accent-highlight);">Key sent via Ko-fi</span>
         </div>
         <p style="margin: 4px 0 0; font-size: 12.5px; color: var(--text-secondary);">
-          Unlocks everything in Starter Pro plus all 33x Advances &amp; Extras, Executive Ivory &amp; Obsidian Emerald themes, agency rate-card layouts, and commercial/scope workflows.
+          Commercial &amp; client offer workflows, Executive Ivory &amp; Obsidian Emerald themes, expanded 33x Advances &amp; Extras, and multi-project usage.
         </p>
       </div>
 
       <div class="tier-offer-box">
         <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap;">
-          <strong style="font-size: 13.5px;">Tier 4 — VIP Partner ($99)</strong>
+          <strong style="font-size: 13.5px;">$99 Tier — All-Access / Agency Vault</strong>
           <span class="mono" style="font-size: 11.5px; color: var(--accent-highlight);">Key sent via Ko-fi</span>
         </div>
         <p style="margin: 4px 0 0; font-size: 12.5px; color: var(--text-secondary);">
-          Full Business access plus monthly custom JSON offer preset pack, priority feature requests, and priority support.
+          Full unlock across all tiers/modules, complete 4&times;33 library &amp; playbook access, and unlimited creator/agency usage.
         </p>
       </div>
 
@@ -1558,14 +1872,24 @@
       </form>
 
       <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--border-hairline); padding-top: 12px;">
-        <a
-          href="https://ko-fi.com/handlevaultofficial"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-accent"
-        >
-          Get Unlock Key on Ko-fi
-        </a>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <a
+            href="https://ko-fi.com/handlevaultofficial"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-accent"
+          >
+            Support on Ko-fi
+          </a>
+          <a
+            href="https://ko-fi.com/handlevaultofficial/shop"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn"
+          >
+            Ko-fi Shop
+          </a>
+        </div>
         <button type="button" class="btn btn-sm" id="resetLicenseBtn">Lock / Reset License (Test)</button>
       </div>
     </div>
@@ -1580,9 +1904,23 @@
       var STORAGE_COMPANION_KEY = 'hv_offer_tier_companions_v1';
 
       /* ---------------------------------------------------------------------
-         Global Themes Registry (Free, Pro, Business)
+         Global Themes Registry & Ko-fi 4-Tier Config
       --------------------------------------------------------------------- */
+      var KOFI_CONFIG = {
+        brand: 'HandleVault',
+        handle: 'handlevaultofficial',
+        profileUrl: 'https://ko-fi.com/handlevaultofficial',
+        shopUrl: 'https://ko-fi.com/handlevaultofficial/shop',
+        tiers: [
+          { price: '$4', name: 'Starter / Lite', badge: 'Entry Supporter', desc: 'Quick starter offer templates/presets and basic unlock access.' },
+          { price: '$19', name: 'Pro', badge: 'Creator Upgrade', desc: 'Extra offer presets/themes, expanded tier/library blocks, and enhanced export options.' },
+          { price: '$59', name: 'Business', badge: 'Commercial', desc: 'Commercial & client offer workflows, expanded modules/libraries, and multi-project usage.' },
+          { price: '$99', name: 'All-Access / Agency Vault', badge: 'Complete Vault', desc: 'Full unlock across tiers/modules, complete 4x33 library & playbook access, and unlimited creator/agency usage.' }
+        ]
+      };
+
       var THEMES = [
+        { id: 'cute-power', name: 'Cute Red & Yellow-Green Power', tier: 'free', desc: 'Default creator studio: blush pink borders, red highlights, yellow-green power CTAs, Light + Dark modes.', swatches: ['#FFF0F3', '#FF3B5C', '#8AE62E'] },
         { id: 'atelier', name: 'Atelier Slate', tier: 'free', desc: 'Clean slate light canvas with high-contrast ink.', swatches: ['#f8fafc', '#ffffff', '#0284c7'] },
         { id: 'paper', name: 'Warm Paper', tier: 'free', desc: 'Tactile warm stone stock with deep teal accents.', swatches: ['#f5f2eb', '#fffdf8', '#0f766e'] },
         { id: 'night', name: 'Studio Night', tier: 'free', desc: 'Low-glare dark workspace for late editing sessions.', swatches: ['#0b0f17', '#111827', '#38bdf8'] },
@@ -2318,7 +2656,9 @@
         var mode = MODES.find(function (m) { return m.id === modeId; }) || MODES[0];
         return {
           activeMode: mode.id,
-          theme: 'atelier',
+          theme: 'cute-power',
+          colorMode: 'light',
+          themeCuteMigrated: true,
           profile: {
             studioName: 'HandleVault Studio',
             offerHeadline: mode.headline,
@@ -2337,6 +2677,12 @@
           if (raw) {
             var parsed = JSON.parse(raw);
             if (parsed && parsed.profile && Array.isArray(parsed.tiers) && parsed.tiers.length === 3 && Array.isArray(parsed.addOns)) {
+              if (!parsed.themeCuteMigrated) {
+                parsed.theme = 'cute-power';
+                parsed.colorMode = parsed.colorMode === 'dark' ? 'dark' : 'light';
+                parsed.themeCuteMigrated = true;
+              }
+              if (!parsed.colorMode) parsed.colorMode = 'light';
               return parsed;
             }
           }
@@ -2597,17 +2943,86 @@
       function applyTheme(themeId) {
         var found = THEMES.find(function (t) { return t.id === themeId; }) || THEMES[0];
         if (!hasAccess(found.tier)) {
-          openUnlockModal('This theme requires ' + (found.tier === 'pro' ? 'Starter Pro ($19)' : 'Business ($59) / VIP Partner ($99)') + '.');
+          openUnlockModal('This theme requires ' + (found.tier === 'pro' ? 'Pro ($19)' : 'Business ($59) / All-Access ($99)') + '.');
           renderThemeControls();
           return;
         }
         state.theme = found.id;
+        state.themeCuteMigrated = true;
         document.documentElement.setAttribute('data-theme', found.id);
+        applyColorMode();
         saveState();
         renderThemeControls();
       }
 
+      function applyColorMode() {
+        var mode = state.colorMode === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-color-mode', mode);
+        var toggleBtn = document.getElementById('colorModeToggleBtn');
+        if (toggleBtn) {
+          var isCute = state.theme === 'cute-power';
+          var isDark = isCute ? mode === 'dark' : (state.theme === 'night' || state.theme === 'espresso' || state.theme === 'obsidian');
+          toggleBtn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+          toggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        }
+      }
+
+      function toggleColorMode() {
+        if (state.theme === 'cute-power') {
+          state.colorMode = state.colorMode === 'dark' ? 'light' : 'dark';
+        } else {
+          var isCurrentlyDark = state.theme === 'night' || state.theme === 'espresso' || state.theme === 'obsidian';
+          if (isCurrentlyDark) {
+            state.colorMode = 'light';
+            state.theme = 'cute-power';
+          } else {
+            state.colorMode = 'dark';
+            state.theme = 'cute-power';
+          }
+          document.documentElement.setAttribute('data-theme', state.theme);
+        }
+        state.themeCuteMigrated = true;
+        applyColorMode();
+        saveState();
+        renderThemeControls();
+      }
+
+      function renderKofiPricingPanel() {
+        var panel = document.getElementById('kofiPricingPanel');
+        if (!panel) return;
+        panel.innerHTML =
+          '<div class="panel-header">' +
+            '<div>' +
+              '<h2 class="panel-title">HandleVault Ko-fi Tiers ($4 / $19 / $59 / $99)</h2>' +
+              '<p class="panel-sub">Support HandleVault (@' + escapeHtml(KOFI_CONFIG.handle) + ') to unlock studio themes, presets, and full 4&times;33 libraries.</p>' +
+            '</div>' +
+            '<span class="app-accent-tag">Zero-Server Static</span>' +
+          '</div>' +
+          '<div class="kofi-tier-grid">' +
+            KOFI_CONFIG.tiers.map(function (t) {
+              return '<div class="tier-offer-box">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                  '<strong style="font-size:13.5px;">' + escapeHtml(t.price + ' Tier — ' + t.name) + '</strong>' +
+                  '<span class="app-accent-tag">' + escapeHtml(t.badge) + '</span>' +
+                '</div>' +
+                '<p style="margin:4px 0 0;font-size:12.5px;color:var(--text-secondary);">' + escapeHtml(t.desc) + '</p>' +
+              '</div>';
+            }).join('') +
+          '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">' +
+            '<a href="' + escapeHtml(KOFI_CONFIG.profileUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Support on Ko-fi</a>' +
+            '<a href="' + escapeHtml(KOFI_CONFIG.shopUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Visit Ko-fi Shop</a>' +
+            '<button type="button" class="btn" id="kofiPanelUnlockBtn">Enter Unlock Key</button>' +
+          '</div>';
+
+        var unlockBtn = document.getElementById('kofiPanelUnlockBtn');
+        if (unlockBtn) {
+          unlockBtn.addEventListener('click', function () { openUnlockModal(''); });
+        }
+      }
+
       function renderThemeControls() {
+        applyColorMode();
         var sel = document.getElementById('globalThemeSelect');
         sel.innerHTML = THEMES.map(function (t) {
           var locked = !hasAccess(t.tier);
@@ -2620,7 +3035,7 @@
           grid.innerHTML = THEMES.map(function (t) {
             var locked = !hasAccess(t.tier);
             var active = state.theme === t.id;
-            var tierLabel = t.tier === 'free' ? 'Free Theme' : (t.tier === 'pro' ? 'Starter Pro ($19)' : 'Business ($59)');
+            var tierLabel = t.tier === 'free' ? 'Free Theme' : (t.tier === 'pro' ? 'Pro ($19)' : 'Business ($59)');
             return (
               '<button type="button" class="theme-card' + (active ? ' active' : '') + '" data-theme-pick="' + t.id + '">' +
                 '<div class="swatches">' +
@@ -2641,6 +3056,7 @@
             });
           });
         }
+        renderKofiPricingPanel();
       }
 
       function renderLicenseBadge() {
@@ -2819,10 +3235,14 @@
             );
           }).join('');
 
+          var tierRoleLabel = tIdx === 0 ? 'Tier 1 · Entry' : (tIdx === 1 ? 'Tier 2 · Core Offer' : 'Tier 3 · VIP');
           return (
             '<article class="tier-card' + (tier.recommended ? ' recommended' : '') + '">' +
               '<div class="tier-top">' +
                 '<div style="flex:1;min-width:0;">' +
+                  '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap;">' +
+                    '<span class="app-accent-tag">' + tierRoleLabel + '</span>' +
+                  '</div>' +
                   '<label class="field-label">Package Name</label>' +
                   '<input class="input-control" style="font-weight:700;" type="text" value="' + escapeHtml(tier.name) + '" data-tier-field="' + tIdx + ':name" />' +
                 '</div>' +
@@ -3014,14 +3434,15 @@
         var activeAddons = state.addOns.filter(function (a) { return a.enabled; });
 
         if (activeOutput === 'rate-card') {
-          var cardsHtml = state.tiers.map(function (t) {
+          var cardsHtml = state.tiers.map(function (t, tIdx) {
             var combinedDeliv = t.deliverables.concat(getTierIncludedGuardrails(t));
+            var badgeText = t.recommended ? 'Most Popular' : ('Tier ' + (tIdx + 1));
             return (
               '<div class="rate-tier-box' + (t.recommended ? ' recommended' : '') + '">' +
                 '<div>' +
-                  '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">' +
+                  '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
                     '<strong style="font-size:17px;">' + escapeHtml(t.name) + '</strong>' +
-                    (t.recommended ? '<span style="font-size:11.5px;font-weight:700;color:var(--accent-highlight);">Most Popular</span>' : '') +
+                    '<span class="app-accent-tag">' + badgeText + '</span>' +
                   '</div>' +
                   '<p style="margin:6px 0 0;font-size:13px;color:var(--text-secondary);">' + escapeHtml(t.audience) + '</p>' +
                   '<div class="rate-price mono">' + escapeHtml(formatMoney(t.price)) + ' <span style="font-size:12px;font-weight:500;color:var(--text-muted);">' + escapeHtml(formatCadence(t.cadence)) + '</span></div>' +
@@ -3642,6 +4063,7 @@
 
       function renderAll() {
         document.documentElement.setAttribute('data-theme', state.theme);
+        applyColorMode();
         renderLicenseBadge();
         renderThemeControls();
         renderHeroAndModes();
@@ -3666,6 +4088,8 @@
       document.getElementById('globalThemeSelect').addEventListener('change', function (e) {
         applyTheme(e.target.value);
       });
+
+      document.getElementById('colorModeToggleBtn').addEventListener('click', toggleColorMode);
 
       document.getElementById('quickCopyBtn').addEventListener('click', function () {
         copyToClipboard(getActiveOutputText(), document.getElementById('quickCopyBtn'), 'Copied!');
@@ -3834,8 +4258,10 @@
             }
             state = parsed;
             if (!hasAccess((THEMES.find(function (t) { return t.id === state.theme; }) || {}).tier)) {
-              state.theme = 'atelier';
+              state.theme = 'cute-power';
             }
+            if (!state.colorMode) state.colorMode = 'light';
+            state.themeCuteMigrated = true;
             saveState();
             renderAll();
             msg.textContent = 'Imported "' + file.name + '" successfully.';
@@ -3852,6 +4278,7 @@
       document.getElementById('resetModeBtn').addEventListener('click', function () {
         var fresh = defaultStateFromMode(state.activeMode);
         fresh.theme = state.theme;
+        fresh.colorMode = state.colorMode || 'light';
         state = fresh;
         saveState();
         renderAll();
@@ -3904,7 +4331,7 @@
       document.getElementById('resetLicenseBtn').addEventListener('click', function () {
         saveLicense('free');
         var curTheme = THEMES.find(function (t) { return t.id === state.theme; });
-        if (curTheme && curTheme.tier !== 'free') state.theme = 'atelier';
+        if (curTheme && curTheme.tier !== 'free') state.theme = 'cute-power';
         var curMode = MODES.find(function (m) { return m.id === state.activeMode; });
         if (curMode && curMode.access !== 'free') state = defaultStateFromMode('video');
         saveState();
@@ -3917,7 +4344,7 @@
       // Ensure stored theme is accessible on boot
       var bootTheme = THEMES.find(function (t) { return t.id === state.theme; });
       if (!bootTheme || !hasAccess(bootTheme.tier)) {
-        state.theme = 'atelier';
+        state.theme = 'cute-power';
       }
 
       renderAll();
