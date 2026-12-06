@@ -4,7 +4,7 @@
 
 **Turn single-price freelance gigs into clear Starter, Growth, and VIP packages with scope boundaries and ready-to-send pricing cards.**
 
-### 👉 [**OPEN LIVE STUDIO →**](https://handlevault-official.github.io/offer-tier-package-builder/)
+### 👉 [**OPEN LIVE STUDIO →**](https://handlevault-official.github.io/5in1-offer-tier-package-builder/)
 
 `https://handlevault-official.github.io/offer-tier-package-builder/`
 
