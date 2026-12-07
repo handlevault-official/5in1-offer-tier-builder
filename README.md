@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./offer-tier-builder-header.svg" alt="5-in-1 Offer Tier & Package Builder Banner" width="100%" />
+
 # 💎 5-in-1 Offer Tier & Package Builder
 
 **Turn single-price freelance gigs into clear Starter, Growth, and VIP client packages with scope guardrails, objection replies, and ready-to-send pricing cards.**
