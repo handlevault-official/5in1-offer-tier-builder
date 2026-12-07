@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./offer-tier-builder-header.svg" alt="5-in-1 Offer Tier & Package Builder Banner" width="100%" />
+<img src="./assets/offer-tier-builder-header.svg" alt="5-in-1 Offer Tier & Package Builder Banner" width="100%" />
 
 # 💎 5-in-1 Offer Tier & Package Builder
 
